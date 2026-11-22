@@ -10,14 +10,14 @@ import "Format.js" as Format
 Item {
     id: card
     property var bridge
-    property var palette
+    property var uiPalette
     property bool showAlbum: true
     property bool showVolume: true
 
-    readonly property bool dark: palette ? palette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
-    readonly property color textColor: palette ? palette.text : Kirigami.Theme.textColor
-    readonly property color bgColor: palette ? palette.bg : Kirigami.Theme.backgroundColor
-    readonly property color highlight: palette ? palette.highlight : Kirigami.Theme.highlightColor
+    readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
+    readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
+    readonly property color bgColor: palette ? uiPalette.bg : Kirigami.Theme.backgroundColor
+    readonly property color highlight: palette ? uiPalette.highlight : Kirigami.Theme.highlightColor
     readonly property color dimColor: ColorUtils.alpha(textColor, 0.72)
     readonly property color faintColor: ColorUtils.alpha(textColor, 0.45)
     readonly property color hoverColor: ColorUtils.alpha(textColor, 0.10)
@@ -47,7 +47,7 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        width: Math.max(140, Math.round(card.width * 0.41))
+        width: Math.max(132, Math.round(card.width * 0.40))
 
         Rectangle {
             anchors.fill: parent
@@ -57,7 +57,9 @@ Item {
         MaskedImage {
             anchors.fill: parent
             radius: 18
+            maskMode: "left"
             source: card.hasArt ? card.bridge.artUrl : ""
+            decodeSize: 512
         }
         TintedIcon {
             anchors.centerIn: parent
@@ -80,17 +82,17 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 15
-        anchors.rightMargin: 15
-        anchors.topMargin: 13
-        anchors.bottomMargin: 12
+        anchors.leftMargin: 12
+        anchors.rightMargin: 12
+        anchors.topMargin: 12
+        anchors.bottomMargin: 11
         spacing: 0
 
         Text {
             Layout.fillWidth: true
             text: card.artistText
             color: card.faintColor
-            font.pixelSize: 9.5
+            font.pixelSize: 10
             font.letterSpacing: 1.1
             maximumLineCount: 1
             elide: Text.ElideRight
@@ -102,7 +104,8 @@ Item {
             color: card.idle ? card.dimColor : card.textColor
             font.pixelSize: 16
             font.weight: Font.DemiBold
-            font.lineHeight: 1.22
+            lineHeight: 1.22
+            lineHeightMode: Text.ProportionalHeight
             wrapMode: Text.Wrap
             maximumLineCount: 2
             elide: Text.ElideRight
@@ -116,7 +119,7 @@ Item {
             value: card.bridge ? card.bridge.progress : 0
             fillColor: card.accent
             trackColor: ColorUtils.alpha(card.textColor, 0.14)
-            interactive: card.bridge && card.bridge.canSeek
+            interactive: !!(card.bridge && card.bridge.canSeek)
             onSeekStarted: card.bridge.beginSeek()
             onSeekMoved: (fraction) => card.bridge.previewSeek(fraction * card.bridge.lengthSec)
             onSeekFinished: (fraction) => card.bridge.commitSeek(fraction * card.bridge.lengthSec)
@@ -128,13 +131,13 @@ Item {
             Text {
                 text: Format.time(card.bridge ? card.bridge.positionSec : 0)
                 color: card.faintColor
-                font.pixelSize: 9.5
+                font.pixelSize: 10
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: Format.time(card.bridge ? card.bridge.lengthSec : 0)
                 color: card.faintColor
-                font.pixelSize: 9.5
+                font.pixelSize: 10
             }
         }
 
@@ -148,10 +151,10 @@ Item {
                 iconSource: "assets/prev.svg"
                 iconColor: card.dimColor
                 hoverColor: card.hoverColor
-                iconSize: 16
-                buttonSize: 26
+                iconSize: 15
+                buttonSize: 24
                 tooltip: "上一首"
-                enabled: card.bridge && card.bridge.canGoPrevious
+                enabled: !!(card.bridge && card.bridge.canGoPrevious)
                 onClicked: card.bridge.previous()
             }
             PlayButton {
@@ -166,10 +169,10 @@ Item {
                 iconSource: "assets/next.svg"
                 iconColor: card.dimColor
                 hoverColor: card.hoverColor
-                iconSize: 16
-                buttonSize: 26
+                iconSize: 15
+                buttonSize: 24
                 tooltip: "下一首"
-                enabled: card.bridge && card.bridge.canGoNext
+                enabled: !!(card.bridge && card.bridge.canGoNext)
                 onClicked: card.bridge.next()
             }
             Item { Layout.fillWidth: true }
@@ -177,8 +180,8 @@ Item {
                 iconSource: "assets/shuffle.svg"
                 iconColor: card.shuffleActive ? card.accent : card.faintColor
                 hoverColor: card.hoverColor
-                iconSize: 14
-                buttonSize: 24
+                iconSize: 13
+                buttonSize: 22
                 tooltip: "随机播放"
                 onClicked: card.bridge.toggleShuffle()
             }
@@ -186,15 +189,15 @@ Item {
                 iconSource: "assets/loop.svg"
                 iconColor: card.loopActive ? card.accent : card.faintColor
                 hoverColor: card.hoverColor
-                iconSize: 14
-                buttonSize: 24
+                iconSize: 13
+                buttonSize: 22
                 tooltip: card.loopActive ? "循环：已开启" : "循环：已关闭"
                 onClicked: card.bridge.cycleLoop()
             }
             VolumeControl {
                 visible: card.showVolume
                 Layout.alignment: Qt.AlignVCenter
-                Layout.leftMargin: 4
+                Layout.leftMargin: 2
                 bridge: card.bridge
                 iconColor: card.faintColor
                 fillColor: card.accent

@@ -10,6 +10,15 @@ import org.kde.plasma.components as PlasmaComponents3
 KCM.SimpleKCM {
     id: page
 
+    // Plasma 配置对话框会读写这些 cfg_* 属性，名字要和 main.xml 里的 entry 对应
+    property string cfg_style: "wash"
+    property bool cfg_showAlbum: true
+    property bool cfg_showVolume: true
+    // 对话框还会写这两个用于"默认值"按钮
+    property string cfg_styleDefault: "wash"
+    property bool cfg_showAlbumDefault: true
+    property bool cfg_showVolumeDefault: true
+
     ColumnLayout {
         anchors.left: parent.left
         anchors.right: parent.right
@@ -19,28 +28,27 @@ KCM.SimpleKCM {
         Kirigami.FormLayout {
             Layout.fillWidth: true
 
-            PlasmaComponents3.ComboBox {
+            QQC2.ComboBox {
                 id: styleCombo
                 Kirigami.FormData.label: "外观"
+                Layout.preferredWidth: 220
                 model: ["封面晕染（A）", "封面切块（C）"]
-                currentIndex: Plasmoid.configuration.style === "split" ? 1 : 0
-                onActivated: {
-                    Plasmoid.configuration.style = (currentIndex === 1) ? "split" : "wash";
-                }
+                currentIndex: page.cfg_style === "split" ? 1 : 0
+                onActivated: page.cfg_style = (currentIndex === 1) ? "split" : "wash"
             }
 
             QQC2.CheckBox {
                 Kirigami.FormData.label: "显示"
                 text: "专辑名"
-                checked: Plasmoid.configuration.showAlbum !== false
-                onToggled: Plasmoid.configuration.showAlbum = checked
+                checked: page.cfg_showAlbum
+                onToggled: page.cfg_showAlbum = checked
             }
 
             QQC2.CheckBox {
                 Kirigami.FormData.label: ""
                 text: "音量控制"
-                checked: Plasmoid.configuration.showVolume !== false
-                onToggled: Plasmoid.configuration.showVolume = checked
+                checked: page.cfg_showVolume
+                onToggled: page.cfg_showVolume = checked
             }
         }
 

@@ -2,7 +2,9 @@ import QtQuick
 
 import "ColorUtils.js" as ColorUtils
 
-// 从封面里抽一个主色：把封面画到 36x36 的 Canvas 上再按饱和度加权采样。
+// 从封面里抽主色。
+// Qt 6 的 Canvas 不能直接 drawImage(QML Image item)（画进去是空的），
+// 所以这里用 drawImage(url) 让 Canvas 自己异步加载图片，加载完触发 onImageLoaded 再重画。
 Item {
     id: sampler
     property url source
@@ -13,39 +15,30 @@ Item {
     height: 0
     visible: false
 
-    Image {
-        id: sampleImage
-        width: 48
-        height: 48
-        source: sampler.source
-        sourceSize: Qt.size(48, 48)
-        fillMode: Image.PreserveAspectCrop
-        visible: false
-        asynchronous: true
-        cache: true
-        onStatusChanged: {
-            sampler.valid = false;
-            if (status === Image.Ready) {
-                canvas.requestPaint();
-            }
-        }
-    }
-
     Canvas {
         id: canvas
         width: 36
         height: 36
-        visible: false
+        opacity: 0
+        onImageLoaded: requestPaint()
         onPaint: {
             const ctx = getContext("2d");
             ctx.clearRect(0, 0, width, height);
-            if (sampleImage.status !== Image.Ready) {
+            if (!sampler.source) {
                 return;
             }
+            const url = String(sampler.source);
+            if (url.length === 0) {
+                return;
+            }
+            ctx.drawImage(url, 0, 0, width, height);
             try {
-                ctx.drawImage(sampleImage, 0, 0, width, height);
                 const pixels = ctx.getImageData(0, 0, width, height).data;
                 const c = ColorUtils.dominantFromPixels(pixels);
+                if (!c) {
+                    sampler.valid = false;
+                    return;
+                }
                 sampler.dominantColor = ColorUtils.fromUnit(c.r, c.g, c.b);
                 sampler.valid = true;
             } catch (e) {
@@ -56,8 +49,7 @@ Item {
 
     onSourceChanged: {
         valid = false;
-        if (sampleImage.status === Image.Ready) {
-            canvas.requestPaint();
-        }
+        canvas.requestPaint();
     }
+    Component.onCompleted: canvas.requestPaint()
 }

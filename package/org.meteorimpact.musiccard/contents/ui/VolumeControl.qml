@@ -16,13 +16,13 @@ RowLayout {
         iconSource: "assets/volume.svg"
         iconColor: volume.iconColor
         hoverColor: volume.hoverColor
-        iconSize: 15
-        buttonSize: 22
+        iconSize: 14
+        buttonSize: 20
         tooltip: "静音 / 取消静音"
         onClicked: volume.bridge.toggleMute()
     }
     SeekBar {
-        Layout.preferredWidth: 50
+        Layout.preferredWidth: 36
         Layout.preferredHeight: 14
         implicitHeight: 14
         value: volume.bridge ? volume.bridge.volume : 0

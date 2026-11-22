@@ -84,34 +84,52 @@ function contrastOn(color) {
     return isDark(color) ? Qt.rgba(1, 1, 1, 1) : Qt.rgba(0.05, 0.06, 0.07, 1);
 }
 
-// 从 Canvas 像素数据里抽一个"有代表性"的主色：按饱和度加权，跳过近黑/近白/灰
+// 从 Canvas 像素数据里抽一个"有代表性"的主色：
+// 按色相分 12 桶，跳过近黑/近白/灰，选出权重最高的桶再求平均。
+// 这样取到的是封面上最显眼的一种颜色，而不是把所有颜色平均成灰。
 function dominantFromPixels(data) {
-    let wr = 0;
-    let wg = 0;
-    let wb = 0;
-    let wsum = 0;
-    let ar = 0;
-    let ag = 0;
-    let ab = 0;
-    let an = 0;
+    const buckets = [];
+    for (let i = 0; i < 12; ++i) {
+        buckets.push({ r: 0, g: 0, b: 0, w: 0 });
+    }
+    let anyPixel = false;
     for (let i = 0; i < data.length; i += 4) {
         if (data[i + 3] < 128) continue;
+        anyPixel = true;
         const r = data[i] / 255;
         const g = data[i + 1] / 255;
         const b = data[i + 2] / 255;
-        ar += r; ag += g; ab += b; an++;
         const hsl = rgbToHsl(r, g, b);
-        if (hsl.l > 0.94 || hsl.l < 0.05 || hsl.s < 0.10) continue;
-        const w = hsl.s * (1 - Math.abs(hsl.l - 0.5));
-        wr += r * w; wg += g * w; wb += b * w; wsum += w;
+        if (hsl.l > 0.93 || hsl.l < 0.06 || hsl.s < 0.12) continue;
+        const idx = Math.min(11, Math.floor(hsl.h * 12));
+        const weight = hsl.s * (1 - Math.abs(hsl.l - 0.5) * 0.8);
+        const bucket = buckets[idx];
+        bucket.r += r * weight;
+        bucket.g += g * weight;
+        bucket.b += b * weight;
+        bucket.w += weight;
     }
-    if (wsum > 0.0001) {
-        return { r: wr / wsum, g: wg / wsum, b: wb / wsum };
+    let best = null;
+    for (let i = 0; i < buckets.length; ++i) {
+        if (buckets[i].w > 0 && (!best || buckets[i].w > best.w)) {
+            best = buckets[i];
+        }
     }
-    if (an > 0) {
-        return { r: ar / an, g: ag / an, b: ab / an };
+    if (best) {
+        return { r: best.r / best.w, g: best.g / best.w, b: best.b / best.w };
     }
-    return { r: 0.24, g: 0.68, b: 0.91 };
+    if (anyPixel) {
+        // 整张图都是灰阶：退回平均色
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] < 128) continue;
+            r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+        }
+        if (n > 0) {
+            return { r: r / n / 255, g: g / n / 255, b: b / n / 255 };
+        }
+    }
+    return null;
 }
 
 function fromUnit(r, g, b) {

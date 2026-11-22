@@ -14,7 +14,7 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
     // 主题色板：一次算好传给两种外观，深/浅配色自动切换
-    readonly property var palette: ({
+    readonly property var uiPalette: ({
         text: Kirigami.Theme.textColor,
         bg: Kirigami.Theme.backgroundColor,
         highlight: Kirigami.Theme.highlightColor,
@@ -25,11 +25,11 @@ PlasmoidItem {
     readonly property bool showAlbum: Plasmoid.configuration.showAlbum !== false
     readonly property bool showVolume: Plasmoid.configuration.showVolume !== false
 
-    PlayerBridge { id: bridge }
+    PlayerBridge { id: playerBridge }
 
-    Plasmoid.toolTipMainText: bridge.hasPlayer ? bridge.track : "未在播放"
-    Plasmoid.toolTipSubText: bridge.hasPlayer
-        ? (bridge.artist + (bridge.album.length > 0 ? " · " + bridge.album : ""))
+    toolTipMainText: playerBridge.hasPlayer ? playerBridge.track : "未在播放"
+    toolTipSubText: playerBridge.hasPlayer
+        ? (playerBridge.artist + (playerBridge.album.length > 0 ? " · " + playerBridge.album : ""))
         : "没有可用的播放器"
 
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar
@@ -46,14 +46,14 @@ PlasmoidItem {
         PlasmaCore.Action {
             text: "打开播放器窗口"
             icon.name: "window-new"
-            enabled: bridge.hasPlayer && bridge.canRaise
-            onTriggered: bridge.raisePlayer()
+            enabled: playerBridge.hasPlayer && playerBridge.canRaise
+            onTriggered: playerBridge.raisePlayer()
         },
         PlasmaCore.Action {
-            text: bridge.playing ? "暂停" : "播放"
-            icon.name: bridge.playing ? "media-playback-pause" : "media-playback-start"
-            enabled: bridge.canControl
-            onTriggered: bridge.playPause()
+            text: playerBridge.playing ? "暂停" : "播放"
+            icon.name: playerBridge.playing ? "media-playback-pause" : "media-playback-start"
+            enabled: playerBridge.canControl
+            onTriggered: playerBridge.playPause()
         }
     ]
 
@@ -62,8 +62,8 @@ PlasmoidItem {
     }
 
     compactRepresentation: CompactCard {
-        bridge: root.bridge
-        palette: root.palette
+        bridge: playerBridge
+        uiPalette: root.uiPalette
     }
 
     fullRepresentation: Item {
@@ -80,8 +80,8 @@ PlasmoidItem {
         Component {
             id: washComponent
             WashCard {
-                bridge: root.bridge
-                palette: root.palette
+                bridge: playerBridge
+                uiPalette: root.uiPalette
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
             }
@@ -89,8 +89,8 @@ PlasmoidItem {
         Component {
             id: splitComponent
             SplitCard {
-                bridge: root.bridge
-                palette: root.palette
+                bridge: playerBridge
+                uiPalette: root.uiPalette
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
             }
@@ -100,14 +100,14 @@ PlasmoidItem {
         WheelHandler {
             onWheel: (event) => {
                 if (event.angleDelta.y !== 0) {
-                    root.bridge.changeVolume(event.angleDelta.y > 0 ? 0.05 : -0.05);
+                    playerBridge.changeVolume(event.angleDelta.y > 0 ? 0.05 : -0.05);
                 }
             }
         }
         // 双击卡片空白处播放/暂停
         TapHandler {
             acceptedButtons: Qt.LeftButton
-            onDoubleTapped: root.bridge.playPause()
+            onDoubleTapped: playerBridge.playPause()
         }
     }
 }

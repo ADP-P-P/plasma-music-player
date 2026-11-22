@@ -105,7 +105,14 @@ Item {
 
     onPlayerChanged: bridge.syncPosition()
 
-    // 在 model 的所有行里找正在播放的那个；没有就保持原选择
+    // 选播放器的策略：
+    // 1) 有正在播放的 → 选它
+    // 2) 没在播 → 优先保留当前这个（暂停中、有真实曲目的），别切到一个空的 Stopped 播放器
+    // 3) 都没有 → 选第一个有曲目信息的
+    function useful(p) {
+        return p && (p.track.length > 0 || p.artist.length > 0 || p.artUrl.length > 0);
+    }
+
     function refreshSelection() {
         const n = mprisModel.rowCount();
         if (n <= 0) {
@@ -115,18 +122,35 @@ Item {
         if (cur && cur.playbackStatus === Mpris.PlaybackStatus.Playing) {
             return;
         }
+        if (useful(cur)) {
+            return;
+        }
         const original = mprisModel.currentIndex;
-        let found = -1;
+        let playingIndex = -1;
+        let pausedIndex = -1;
+        let usefulIndex = -1;
         for (let i = 0; i < n; ++i) {
             mprisModel.currentIndex = i;
             const p = mprisModel.currentPlayer;
-            if (p && p.playbackStatus === Mpris.PlaybackStatus.Playing) {
-                found = i;
-                break;
+            if (!p) {
+                continue;
+            }
+            if (p.playbackStatus === Mpris.PlaybackStatus.Playing && playingIndex < 0) {
+                playingIndex = i;
+            }
+            if (p.playbackStatus === Mpris.PlaybackStatus.Paused && useful(p) && pausedIndex < 0) {
+                pausedIndex = i;
+            }
+            if (useful(p) && usefulIndex < 0) {
+                usefulIndex = i;
             }
         }
-        if (found >= 0) {
-            mprisModel.currentIndex = found;
+        if (playingIndex >= 0) {
+            mprisModel.currentIndex = playingIndex;
+        } else if (pausedIndex >= 0) {
+            mprisModel.currentIndex = pausedIndex;
+        } else if (usefulIndex >= 0) {
+            mprisModel.currentIndex = usefulIndex;
         } else if (original < n) {
             mprisModel.currentIndex = original;
         } else {

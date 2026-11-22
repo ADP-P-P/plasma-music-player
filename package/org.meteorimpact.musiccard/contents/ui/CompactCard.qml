@@ -7,11 +7,11 @@ import "ColorUtils.js" as ColorUtils
 Item {
     id: compact
     property var bridge
-    property var palette
+    property var uiPalette
 
-    readonly property bool dark: palette ? palette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
-    readonly property color textColor: palette ? palette.text : Kirigami.Theme.textColor
-    readonly property color bgColor: palette ? palette.bg : Kirigami.Theme.backgroundColor
+    readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
+    readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
+    readonly property color bgColor: palette ? uiPalette.bg : Kirigami.Theme.backgroundColor
     readonly property color faintColor: ColorUtils.alpha(textColor, 0.55)
     readonly property color hoverColor: ColorUtils.alpha(textColor, 0.12)
 
@@ -80,7 +80,7 @@ Item {
             iconSize: 12
             buttonSize: 21
             tooltip: "上一首"
-            enabled: compact.bridge && compact.bridge.canGoPrevious
+            enabled: !!(compact.bridge && compact.bridge.canGoPrevious)
             onClicked: compact.bridge.previous()
         }
         Item {
@@ -112,7 +112,7 @@ Item {
             iconSize: 12
             buttonSize: 21
             tooltip: "下一首"
-            enabled: compact.bridge && compact.bridge.canGoNext
+            enabled: !!(compact.bridge && compact.bridge.canGoNext)
             onClicked: compact.bridge.next()
         }
     }

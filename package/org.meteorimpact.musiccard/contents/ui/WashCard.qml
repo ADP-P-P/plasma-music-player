@@ -10,14 +10,14 @@ import "Format.js" as Format
 Item {
     id: card
     property var bridge
-    property var palette
+    property var uiPalette
     property bool showAlbum: true
     property bool showVolume: true
 
-    readonly property bool dark: palette ? palette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
-    readonly property color textColor: palette ? palette.text : Kirigami.Theme.textColor
-    readonly property color bgColor: palette ? palette.bg : Kirigami.Theme.backgroundColor
-    readonly property color highlight: palette ? palette.highlight : Kirigami.Theme.highlightColor
+    readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
+    readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
+    readonly property color bgColor: palette ? uiPalette.bg : Kirigami.Theme.backgroundColor
+    readonly property color highlight: palette ? uiPalette.highlight : Kirigami.Theme.highlightColor
     readonly property color dimColor: ColorUtils.alpha(textColor, 0.72)
     readonly property color faintColor: ColorUtils.alpha(textColor, 0.45)
     readonly property color hoverColor: ColorUtils.alpha(textColor, 0.10)
@@ -45,16 +45,22 @@ Item {
         radius: 18
         source: card.hasArt ? card.bridge.artUrl : ""
         blurred: true
-        blurAmount: 0.85
-        brightness: card.dark ? 0.55 : 1.25
-        saturation: 1.25
+        blurAmount: 0.9
+        brightness: card.dark ? 0.0 : 0.32
+        saturation: 1.55
         decodeSize: 128
     }
     Rectangle {
         anchors.fill: parent
         radius: 18
-        color: ColorUtils.alpha(card.tint, card.dark ? 0.80 : 0.88)
         visible: card.hasArt
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: ColorUtils.alpha(card.tint, card.dark ? 0.93 : 0.90) }
+            GradientStop { position: 0.28; color: ColorUtils.alpha(card.tint, card.dark ? 0.74 : 0.62) }
+            GradientStop { position: 0.54; color: ColorUtils.alpha(card.tint, card.dark ? 0.50 : 0.40) }
+            GradientStop { position: 0.80; color: ColorUtils.alpha(card.tint, card.dark ? 0.68 : 0.62) }
+            GradientStop { position: 1.0; color: ColorUtils.alpha(card.tint, card.dark ? 0.92 : 0.93) }
+        }
     }
     Rectangle {
         anchors.fill: parent
@@ -125,21 +131,23 @@ Item {
                     Layout.fillWidth: true
                     text: card.artistText
                     color: card.dimColor
-                    font.pixelSize: 12.5
+                    font.pixelSize: 12
                     maximumLineCount: 1
                     elide: Text.ElideRight
                 }
                 Text {
                     Layout.fillWidth: true
-                    visible: card.showAlbum && card.albumText.length > 0
+                    visible: card.showAlbum && card.albumText.length > 0 && card.albumText !== card.titleText
                     text: card.albumText
                     color: card.faintColor
-                    font.pixelSize: 10.5
+                    font.pixelSize: 10
                     maximumLineCount: 1
                     elide: Text.ElideRight
                 }
             }
         }
+
+        Item { Layout.fillHeight: true }
 
         RowLayout {
             Layout.fillWidth: true
@@ -150,7 +158,7 @@ Item {
             Text {
                 text: Format.time(card.bridge ? card.bridge.positionSec : 0)
                 color: card.faintColor
-                font.pixelSize: 9.5
+                font.pixelSize: 10
                 Layout.alignment: Qt.AlignVCenter
             }
             SeekBar {
@@ -158,7 +166,7 @@ Item {
                 value: card.bridge ? card.bridge.progress : 0
                 fillColor: card.textColor
                 trackColor: ColorUtils.alpha(card.textColor, 0.22)
-                interactive: card.bridge && card.bridge.canSeek
+                interactive: !!(card.bridge && card.bridge.canSeek)
                 onSeekStarted: card.bridge.beginSeek()
                 onSeekMoved: (fraction) => card.bridge.previewSeek(fraction * card.bridge.lengthSec)
                 onSeekFinished: (fraction) => card.bridge.commitSeek(fraction * card.bridge.lengthSec)
@@ -166,7 +174,7 @@ Item {
             Text {
                 text: Format.time(card.bridge ? card.bridge.lengthSec : 0)
                 color: card.faintColor
-                font.pixelSize: 9.5
+                font.pixelSize: 10
                 Layout.alignment: Qt.AlignVCenter
             }
         }
@@ -191,7 +199,7 @@ Item {
                 iconSize: 17
                 buttonSize: 27
                 tooltip: "上一首"
-                enabled: card.bridge && card.bridge.canGoPrevious
+                enabled: !!(card.bridge && card.bridge.canGoPrevious)
                 onClicked: card.bridge.previous()
             }
             PlayButton {
@@ -209,7 +217,7 @@ Item {
                 iconSize: 17
                 buttonSize: 27
                 tooltip: "下一首"
-                enabled: card.bridge && card.bridge.canGoNext
+                enabled: !!(card.bridge && card.bridge.canGoNext)
                 onClicked: card.bridge.next()
             }
             IconButton {
