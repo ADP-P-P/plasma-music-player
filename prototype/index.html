@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>Plasma 音乐部件 · 三个原型方向</title>
+<style>
+:root{--font:"MiSans","MiSans Latin","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0b0e;color:#e9eaef;font-family:var(--font);padding:40px 44px 60px;
+  background-image:radial-gradient(900px 600px at 8% 0%,#1a2130 0,rgba(26,33,48,0) 60%),radial-gradient(700px 520px at 95% 90%,#2a1b2b 0,rgba(42,27,43,0) 60%)}
+h1{font-size:24px;margin:0 0 8px;font-weight:600}
+h1 small{font-size:12px;color:#7d8492;font-weight:450;margin-left:10px;letter-spacing:.6px}
+.lead{color:#9aa1ad;font-size:13.5px;line-height:1.7;margin:0 0 26px;max-width:860px}
+.shared{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.chip{font-size:11.5px;color:#aeb5c1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  border-radius:99px;padding:5px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.v{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.v h2{margin:0;font-size:16px;font-weight:600}
+.v h2 span{font-size:10.5px;color:#79808d;letter-spacing:1px;text-transform:uppercase;margin-left:8px}
+.v p{margin:0;font-size:12px;line-height:1.65;color:#8f96a3}
+.v img{width:100%;border-radius:10px;display:block;border:1px solid rgba(255,255,255,.06)}
+.v a{color:#8ab4f8;font-size:12.5px;text-decoration:none;align-self:flex-start}
+.v .meta{font-size:11.5px;color:#7f8694;line-height:1.7;border-top:1px solid rgba(255,255,255,.07);padding-top:10px}
+.v .meta b{color:#b8bec9;font-weight:550}
+table{border-collapse:collapse;margin-top:34px;width:100%;max-width:900px;font-size:12px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{color:#8f96a3;font-weight:550;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+td{color:#a9b0bc}
+td:first-child{color:#dfe3ea;font-weight:550;white-space:nowrap}
+.next{margin-top:36px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  font-size:12.5px;line-height:1.8;color:#9aa1ad;max-width:900px}
+.next b{color:#d8dce4}
+</style></head><body>
+<h1>Plasma 音乐部件 <small>PROTOTYPE · 2026-11-22</small></h1>
+<p class="lead">三版都按你的选择做：<b>桌面卡片 + 面板紧凑双模式</b>、<b>封面取色</b>、<b>控件常驻</b>、通用 MPRIS。截图里的歌和封面是此刻 Open Orpheus 正在播放的真实数据。</p>
+<div class="shared">
+  <span class="chip">桌面卡片 360 × 180（可缩放）</span>
+  <span class="chip">面板紧凑 246 × 40</span>
+  <span class="chip">封面 / 歌名 / 歌手</span>
+  <span class="chip">上一首 / 播放 / 下一首</span>
+  <span class="chip">进度条（点按 + 拖动）</span>
+  <span class="chip">音量</span>
+  <span class="chip">循环 / 随机</span>
+</div>
+<div class="grid">
+  <div class="v">
+    <h2>A · 封面晕染 <span>Wash</span></h2>
+    <p>整张封面模糊铺底 + 暗角，颜色完全由封面决定，不需要取色算法。视觉最有“专辑氛围”。</p>
+    <a href="proto-a.html">打开 A 的可交互原型 →</a>
+    <img src="shots/a.png" alt="原型 A">
+    <div class="meta"><b>优点</b>：最有沉浸感，换歌即换色。<br><b>代价</b>：背景要用 <code>MultiEffect</code> 模糊（或低分辨率放大模拟），文字对比度得靠暗角兜住。</div>
+  </div>
+  <div class="v">
+    <h2>B · 取色玻璃 <span>Tint</span></h2>
+    <p>深色玻璃卡片，封面主色在左上角晕染 42%，播放键/进度条用同一主色。克制、贴合 BreezeDark。</p>
+    <a href="proto-b.html">打开 B 的可交互原型 →</a>
+    <img src="shots/b.png" alt="原型 B">
+    <div class="meta"><b>优点</b>：背景永远干净，封面再花也不乱；和系统主题最兼容。<br><b>代价</b>：要在 QML 里采样主色（Canvas + getImageData），并按亮度调饱和/明度。</div>
+  </div>
+  <div class="v">
+    <h2>C · 封面切块 <span>Split</span></h2>
+    <p>封面在左占 41% 满高，右侧是排版信息区；主色只出现在进度、播放键、循环/随机这些有状态的地方。</p>
+    <a href="proto-c.html">打开 C 的可交互原型 →</a>
+    <img src="shots/c.png" alt="原型 C">
+    <div class="meta"><b>优点</b>：信息层次最清楚，留白多，最“编辑排版”。<br><b>代价</b>：亮封面时左侧很抢眼；窄尺寸需要自动退化为上封面下信息。</div>
+  </div>
+</div>
+<table>
+  <tr><th>实现代价</th><th>取色 / 模糊</th><th>窄尺寸自适应</th><th>和 BreezeDark 的融合</th></tr>
+  <tr><td>A</td><td>需要模糊（MultiEffect 或降采样放大）</td><td>中等（背景跟着缩放即可）</td><td>低（颜色来自封面）</td></tr>
+  <tr><td>B</td><td>需要 Canvas 取主色，一次缓存</td><td>简单（换行即可）</td><td>高</td></tr>
+  <tr><td>C</td><td>同 B，取色只用于强调</td><td>需要两套布局</td><td>中</td></tr>
+</table>
+<div class="next">
+  <b>下一步</b>：你选定一版（或指定混合，例如“B 的卡片 + A 的封面铺底”），我就按它实现 QML 部件：<br>
+  ① <code>metadata.json</code> + <code>contents/ui</code>，纯 QML，走 <code>org.kde.plasma.private.mpris</code>；<br>
+  ② 配置项：主题跟随 / 自定义强调色、是否显示音量、空闲态行为；<br>
+  ③ 用 <code>plasmawindowed</code> 在你的真实会话里跑起来截图给你看，再装到 <code>~/.local/share/plasma/plasmoids</code> 并替换桌面上那个 mediacontroller。
+</div>
+</body></html>

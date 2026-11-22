@@ -1,0 +1,113 @@
+import QtQuick
+import QtQuick.Layouts
+
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami as Kirigami
+
+import "ColorUtils.js" as ColorUtils
+
+PlasmoidItem {
+    id: root
+
+    // 自己画卡片，不要 Plasma 的底板
+    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+
+    // 主题色板：一次算好传给两种外观，深/浅配色自动切换
+    readonly property var palette: ({
+        text: Kirigami.Theme.textColor,
+        bg: Kirigami.Theme.backgroundColor,
+        highlight: Kirigami.Theme.highlightColor,
+        dark: ColorUtils.isDark(Kirigami.Theme.backgroundColor)
+    })
+
+    readonly property string style: Plasmoid.configuration.style === "split" ? "split" : "wash"
+    readonly property bool showAlbum: Plasmoid.configuration.showAlbum !== false
+    readonly property bool showVolume: Plasmoid.configuration.showVolume !== false
+
+    PlayerBridge { id: bridge }
+
+    Plasmoid.toolTipMainText: bridge.hasPlayer ? bridge.track : "未在播放"
+    Plasmoid.toolTipSubText: bridge.hasPlayer
+        ? (bridge.artist + (bridge.album.length > 0 ? " · " + bridge.album : ""))
+        : "没有可用的播放器"
+
+    preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar
+        ? fullRepresentation
+        : compactRepresentation
+
+    // 右键菜单：一键换外观 / 打开播放器 / 播放暂停
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: root.style === "split" ? "切换为封面晕染" : "切换为封面切块"
+            icon.name: "view-split-left-right"
+            onTriggered: root.toggleStyle()
+        },
+        PlasmaCore.Action {
+            text: "打开播放器窗口"
+            icon.name: "window-new"
+            enabled: bridge.hasPlayer && bridge.canRaise
+            onTriggered: bridge.raisePlayer()
+        },
+        PlasmaCore.Action {
+            text: bridge.playing ? "暂停" : "播放"
+            icon.name: bridge.playing ? "media-playback-pause" : "media-playback-start"
+            enabled: bridge.canControl
+            onTriggered: bridge.playPause()
+        }
+    ]
+
+    function toggleStyle() {
+        Plasmoid.configuration.style = (root.style === "split") ? "wash" : "split";
+    }
+
+    compactRepresentation: CompactCard {
+        bridge: root.bridge
+        palette: root.palette
+    }
+
+    fullRepresentation: Item {
+        id: full
+        implicitWidth: 360
+        implicitHeight: 180
+        Layout.minimumWidth: 300
+        Layout.minimumHeight: 150
+
+        Loader {
+            anchors.fill: parent
+            sourceComponent: root.style === "split" ? splitComponent : washComponent
+        }
+        Component {
+            id: washComponent
+            WashCard {
+                bridge: root.bridge
+                palette: root.palette
+                showAlbum: root.showAlbum
+                showVolume: root.showVolume
+            }
+        }
+        Component {
+            id: splitComponent
+            SplitCard {
+                bridge: root.bridge
+                palette: root.palette
+                showAlbum: root.showAlbum
+                showVolume: root.showVolume
+            }
+        }
+
+        // 滚轮调音量（跨播放器统一走 KMPRIS，会带 Plasma 音量 OSD）
+        WheelHandler {
+            onWheel: (event) => {
+                if (event.angleDelta.y !== 0) {
+                    root.bridge.changeVolume(event.angleDelta.y > 0 ? 0.05 : -0.05);
+                }
+            }
+        }
+        // 双击卡片空白处播放/暂停
+        TapHandler {
+            acceptedButtons: Qt.LeftButton
+            onDoubleTapped: root.bridge.playPause()
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "meteorimpact",
+        "Email": "meteorimpact@foxmail.com"
+      }
+    ],
+    "Category": "Multimedia",
+    "Description": "A minimal, modern MPRIS music card for the Plasma desktop and panel.",
+    "Description[zh_CN]": "一个简洁现代的 MPRIS 音乐卡片，桌面和面板都能用。",
+    "EnabledByDefault": true,
+    "Icon": "multimedia-player",
+    "Id": "org.meteorimpact.musiccard",
+    "License": "GPL-2.0-or-later",
+    "Name": "Music Card",
+    "Name[zh_CN]": "音乐卡片",
+    "Version": "1.0.0",
+    "Website": "https://github.com/meteorimpact"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-API": "declarative",
+  "X-Plasma-MainScript": "ui/main.qml",
+  "X-Plasma-Provides": [
+    "org.kde.plasma.multimedia"
+  ]
+}
