@@ -30,23 +30,23 @@ KCM.SimpleKCM {
 
             QQC2.ComboBox {
                 id: styleCombo
-                Kirigami.FormData.label: "外观"
+                Kirigami.FormData.label: i18n("Appearance")
                 Layout.preferredWidth: 220
-                model: ["封面晕染（A）", "封面切块（C）"]
+                model: [i18n("Cover wash (A)"), i18n("Cover split (C)")]
                 currentIndex: page.cfg_style === "split" ? 1 : 0
                 onActivated: page.cfg_style = (currentIndex === 1) ? "split" : "wash"
             }
 
             QQC2.CheckBox {
-                Kirigami.FormData.label: "显示"
-                text: "专辑名"
+                Kirigami.FormData.label: i18n("Display")
+                text: i18n("Album")
                 checked: page.cfg_showAlbum
                 onToggled: page.cfg_showAlbum = checked
             }
 
             QQC2.CheckBox {
                 Kirigami.FormData.label: ""
-                text: "音量控制"
+                text: i18n("Volume control")
                 checked: page.cfg_showVolume
                 onToggled: page.cfg_showVolume = checked
             }

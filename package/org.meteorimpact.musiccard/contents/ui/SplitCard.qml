@@ -24,8 +24,8 @@ Item {
 
     readonly property bool idle: !(bridge && bridge.hasPlayer)
     readonly property bool hasArt: !idle && bridge.artUrl.length > 0
-    readonly property string titleText: idle ? "未在播放" : bridge.track
-    readonly property string artistText: idle ? "播放器" : bridge.artist
+    readonly property string titleText: idle ? i18n("Nothing playing") : bridge.track
+    readonly property string artistText: idle ? i18n("Player") : bridge.artist
     readonly property bool loopActive: !idle && bridge.loopStatus !== Mpris.LoopStatus.None
     readonly property bool shuffleActive: !idle && bridge.shuffleStatus === Mpris.ShuffleStatus.On
 
@@ -153,7 +153,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 15
                 buttonSize: 24
-                tooltip: "上一首"
+                tooltip: i18n("Previous")
                 enabled: !!(card.bridge && card.bridge.canGoPrevious)
                 onClicked: card.bridge.previous()
             }
@@ -171,7 +171,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 15
                 buttonSize: 24
-                tooltip: "下一首"
+                tooltip: i18n("Next")
                 enabled: !!(card.bridge && card.bridge.canGoNext)
                 onClicked: card.bridge.next()
             }
@@ -182,7 +182,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 13
                 buttonSize: 22
-                tooltip: "随机播放"
+                tooltip: i18n("Shuffle")
                 onClicked: card.bridge.toggleShuffle()
             }
             IconButton {
@@ -191,7 +191,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 13
                 buttonSize: 22
-                tooltip: card.loopActive ? "循环：已开启" : "循环：已关闭"
+                tooltip: card.loopActive ? i18n("Loop: on") : i18n("Loop: off")
                 onClicked: card.bridge.cycleLoop()
             }
             VolumeControl {

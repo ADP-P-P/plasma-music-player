@@ -17,7 +17,7 @@ Item {
 
     readonly property bool idle: !(bridge && bridge.hasPlayer)
     readonly property bool hasArt: !idle && bridge.artUrl.length > 0
-    readonly property string titleText: idle ? "未在播放" : bridge.track
+    readonly property string titleText: idle ? i18n("Nothing playing") : bridge.track
 
     implicitWidth: 246
     implicitHeight: 40
@@ -79,7 +79,7 @@ Item {
             hoverColor: compact.hoverColor
             iconSize: 12
             buttonSize: 21
-            tooltip: "上一首"
+            tooltip: i18n("Previous")
             enabled: !!(compact.bridge && compact.bridge.canGoPrevious)
             onClicked: compact.bridge.previous()
         }
@@ -111,7 +111,7 @@ Item {
             hoverColor: compact.hoverColor
             iconSize: 12
             buttonSize: 21
-            tooltip: "下一首"
+            tooltip: i18n("Next")
             enabled: !!(compact.bridge && compact.bridge.canGoNext)
             onClicked: compact.bridge.next()
         }

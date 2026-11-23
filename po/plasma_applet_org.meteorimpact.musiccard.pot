@@ -1,0 +1,108 @@
+# Translation template for Music Card.
+# Copyright (C) 2026 meteorimpact
+# Distributed under the MIT license, see LICENSE.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-music-player 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-23 17:38+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/org.meteorimpact.musiccard/contents/config/config.qml:7
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:33
+msgid "Appearance"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:20
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:27
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:27
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:30
+msgid "Nothing playing"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:82
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:156
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:201
+msgid "Previous"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:114
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:174
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:219
+msgid "Next"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:28
+msgid "Player"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:185
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:192
+msgid "Shuffle"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:194
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:227
+msgid "Loop: on"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:194
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:227
+msgid "Loop: off"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/VolumeControl.qml:21
+msgid "Mute / unmute"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:28
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:33
+msgid "No player available"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:35
+msgid "Cover wash (A)"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:35
+msgid "Cover split (C)"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:41
+msgid "Display"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:42
+msgid "Album"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configGeneral.qml:49
+msgid "Volume control"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:42
+msgid "Switch to cover wash"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:42
+msgid "Switch to cover split"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:47
+msgid "Open player window"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:53
+msgid "Pause"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:53
+msgid "Play"
+msgstr ""

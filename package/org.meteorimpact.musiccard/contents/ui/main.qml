@@ -27,10 +27,10 @@ PlasmoidItem {
 
     PlayerBridge { id: playerBridge }
 
-    toolTipMainText: playerBridge.hasPlayer ? playerBridge.track : "未在播放"
+    toolTipMainText: playerBridge.hasPlayer ? playerBridge.track : i18n("Nothing playing")
     toolTipSubText: playerBridge.hasPlayer
         ? (playerBridge.artist + (playerBridge.album.length > 0 ? " · " + playerBridge.album : ""))
-        : "没有可用的播放器"
+        : i18n("No player available")
 
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar
         ? fullRepresentation
@@ -39,18 +39,18 @@ PlasmoidItem {
     // 右键菜单：一键换外观 / 打开播放器 / 播放暂停
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
-            text: root.style === "split" ? "切换为封面晕染" : "切换为封面切块"
+            text: root.style === "split" ? i18n("Switch to cover wash") : i18n("Switch to cover split")
             icon.name: "view-split-left-right"
             onTriggered: root.toggleStyle()
         },
         PlasmaCore.Action {
-            text: "打开播放器窗口"
+            text: i18n("Open player window")
             icon.name: "window-new"
             enabled: playerBridge.hasPlayer && playerBridge.canRaise
             onTriggered: playerBridge.raisePlayer()
         },
         PlasmaCore.Action {
-            text: playerBridge.playing ? "暂停" : "播放"
+            text: playerBridge.playing ? i18n("Pause") : i18n("Play")
             icon.name: playerBridge.playing ? "media-playback-pause" : "media-playback-start"
             enabled: playerBridge.canControl
             onTriggered: playerBridge.playPause()

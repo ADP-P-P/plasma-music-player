@@ -8,6 +8,11 @@
 *.xml text
 *.md text
 
+# Translations
+*.po text
+*.pot text
+*.mo binary
+
 # Binary assets
 *.png binary
 *.jpg binary

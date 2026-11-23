@@ -24,8 +24,8 @@ Item {
 
     readonly property bool idle: !(bridge && bridge.hasPlayer)
     readonly property bool hasArt: !idle && bridge.artUrl.length > 0
-    readonly property string titleText: idle ? "未在播放" : bridge.track
-    readonly property string artistText: idle ? "没有可用的播放器" : bridge.artist
+    readonly property string titleText: idle ? i18n("Nothing playing") : bridge.track
+    readonly property string artistText: idle ? i18n("No player available") : bridge.artist
     readonly property string albumText: idle ? "" : bridge.album
     readonly property bool loopActive: !idle && bridge.loopStatus !== Mpris.LoopStatus.None
     readonly property bool shuffleActive: !idle && bridge.shuffleStatus === Mpris.ShuffleStatus.On
@@ -189,7 +189,7 @@ Item {
                 iconSource: "assets/shuffle.svg"
                 iconColor: card.shuffleActive ? card.textColor : card.faintColor
                 hoverColor: card.hoverColor
-                tooltip: "随机播放"
+                tooltip: i18n("Shuffle")
                 onClicked: card.bridge.toggleShuffle()
             }
             IconButton {
@@ -198,7 +198,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 17
                 buttonSize: 27
-                tooltip: "上一首"
+                tooltip: i18n("Previous")
                 enabled: !!(card.bridge && card.bridge.canGoPrevious)
                 onClicked: card.bridge.previous()
             }
@@ -216,7 +216,7 @@ Item {
                 hoverColor: card.hoverColor
                 iconSize: 17
                 buttonSize: 27
-                tooltip: "下一首"
+                tooltip: i18n("Next")
                 enabled: !!(card.bridge && card.bridge.canGoNext)
                 onClicked: card.bridge.next()
             }
@@ -224,7 +224,7 @@ Item {
                 iconSource: "assets/loop.svg"
                 iconColor: card.loopActive ? card.textColor : card.faintColor
                 hoverColor: card.hoverColor
-                tooltip: card.loopActive ? "循环：已开启" : "循环：已关闭"
+                tooltip: card.loopActive ? i18n("Loop: on") : i18n("Loop: off")
                 onClicked: card.bridge.cycleLoop()
             }
             Item { Layout.fillWidth: true }

@@ -18,7 +18,7 @@ RowLayout {
         hoverColor: volume.hoverColor
         iconSize: 14
         buttonSize: 20
-        tooltip: "静音 / 取消静音"
+        tooltip: i18n("Mute / unmute")
         onClicked: volume.bridge.toggleMute()
     }
     SeekBar {
