@@ -1,0 +1,134 @@
+# 音乐卡片
+
+音乐卡片是一个 KDE Plasma 6 音乐部件，显示桌面正在播放的内容。只要播放器支持 MPRIS 就能用，Open Orpheus、Elisa、Chromium、Spotify、VLC 都不用额外配置。两种外观，右键菜单直接切换。颜色跟随 Plasma 主题，强调色从专辑封面里取。
+
+[English](README.md) | 简体中文
+
+![两种外观的深浅配色、空闲态和面板紧凑条](screenshots/gallery.png)
+
+## 两种外观
+
+封面晕染：整张卡片铺一层模糊的封面，再用封面主色叠加。深色主题把颜色压暗，浅色主题提亮，两种情况下文字都够清楚。封面缩略图本身保持清晰，模糊只作用在背景上。
+
+封面切块：左边是满高的封面，右边放曲目信息。底板颜色来自 Plasma 主题，进度条、播放键、循环和随机图标的强调色取自封面。
+
+右键菜单或配置页都能切换。
+
+| 桌面上的封面晕染 | 桌面上的封面切块 |
+|---|---|
+| ![封面晕染卡片](screenshots/desktop-wash.png) | ![封面切块卡片](screenshots/desktop-split.png) |
+
+## 操作
+
+播放/暂停、上一首、下一首、音量（点喇叭静音，拖滑杆调大小）、循环（关、列表、单曲）、随机。进度条可以点也可以拖，拖动时只在本地预览位置，松手才真正 seek。
+
+单击封面会唤起播放器自己的窗口，双击卡片空白处切换播放，在卡片上滚动滚轮调音量并显示 Plasma 的 OSD。右键菜单里能切换外观、打开播放器、播放或暂停。
+
+## 跟随播放器
+
+部件会跟着正在播放的那个播放器走。没有播放器在播时保留当前曲目，不会跳到另一个空的播放器。最后一个播放器退出后，卡片仍然留在桌面上，显示「未在播放」，控件置灰。
+
+放进面板或系统托盘时会变成紧凑条：封面、标题、上一首、播放/暂停、下一首，底部一条细进度线。
+
+## 环境要求
+
+- Plasma 6.x，带 KF6
+- Qt 6.5 以上（QtQuick.Effects 的 MultiEffect）
+- 至少一个支持 MPRIS 的播放器
+
+## 安装
+
+```bash
+git clone https://github.com/YOUR_NAME/plasma-music-player.git
+cd plasma-music-player
+./install.sh
+```
+
+装完后桌面右键，选「添加部件」，搜「音乐卡片」。
+
+`install.sh` 会调用 `kpackagetool6`，已经装过就执行升级。手动安装：
+
+```bash
+kpackagetool6 --type Plasma/Applet --install package/org.meteorimpact.musiccard
+kpackagetool6 --type Plasma/Applet --upgrade package/org.meteorimpact.musiccard
+```
+
+卸载用 `./uninstall.sh`，或者：
+
+```bash
+kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
+```
+
+卸载只移除部件，不动你的桌面布局。
+
+## 配置
+
+右键部件，选「配置」。
+
+| 项 | 取值 | 默认 |
+|---|---|---|
+| 外观 | 封面晕染 / 封面切块 | 封面晕染 |
+| 显示专辑名 | 开 / 关 | 开 |
+| 显示音量控制 | 开 / 关 | 开 |
+
+## 不安装也能预览
+
+`dev/gallery` 会把两种外观的深浅两套配色、空闲态和面板紧凑条放在一张图里。`dev/preview.py` 用 PySide6 加载它，按真实尺寸存成 PNG：
+
+```bash
+python3 -m pip install -r dev/requirements.txt
+python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
+```
+
+预览台通过 `dev/gallery/contents/ui/cards` 这个软链接引用部件本体，所以预览的就是最终安装的那份文件。
+
+在真实 Plasma 里单独调试一个部件：
+
+```bash
+plasmawindowed org.meteorimpact.musiccard
+```
+
+## 目录结构
+
+```
+package/org.meteorimpact.musiccard/   部件本体，可直接安装
+  metadata.json
+  contents/config/main.xml            配置项定义
+  contents/config/config.qml          注册配置页
+  contents/ui/main.qml                PlasmoidItem、右键动作、两种 representation
+  contents/ui/PlayerBridge.qml        MPRIS 桥：播放器选择、进度、控制方法
+  contents/ui/WashCard.qml            封面晕染外观
+  contents/ui/SplitCard.qml           封面切块外观
+  contents/ui/CompactCard.qml         面板紧凑条
+  contents/ui/*.qml                   共用组件（封面、进度条、音量、按钮）
+  contents/ui/ColorUtils.js           HSL 归一化、主色采样、明暗判断
+  contents/ui/Format.js               时间格式化
+  contents/ui/assets/*.svg            单色图标
+dev/
+  preview.py                          PySide6 离屏渲染
+  gallery/                            深浅配色预览台，含空闲态和面板态
+prototype/                            A/B/C 三个方向的 HTML 原型
+  assets/                             原型里用的示例封面
+screenshots/                          本文用到的截图
+```
+
+## 实现时踩过的坑
+
+- 主题色用 `Kirigami.Theme`，Plasma 6.8 里 `PlasmaCore.Theme` 已经没有了。
+- MPRIS 走 Plasma 自带的 `org.kde.plasma.private.mpris`，整个部件是纯 QML，没有 C++。`length` 和 `position` 的单位是微秒，显示前除 1e6。
+- 枚举值：`Mpris.PlaybackStatus.Playing = 2`，`LoopStatus.None/Playlist/Track = 1/2/3`，`ShuffleStatus.Off/On = 1/2`。
+- KMPRIS 只暴露 `currentIndex` 指向的那个播放器，要找正在播放的，得自己遍历 model 再改 `currentIndex`。
+- Qt 6 的 Canvas 不能 `drawImage()` 一个 QML `Image` 项，画进去是空的。要传 URL 字符串让 Canvas 自己异步加载，在 `onImageLoaded` 里取色。
+- Qt 6.6 起 `Item` 自带 `palette` 属性，所以传给外观的自定义色板叫 `uiPalette`。
+- MPRIS 的 position 更新很粗，桥接层用 250ms 定时器本地推进位置，再在播放器事件里重新同步，否则进度条会一跳一跳。
+
+## 已知限制
+
+- 只用 MPRIS 能提供的东西：没有歌词、频谱、播放列表，这些得靠播放器自己的接口。
+- 封面取色是色相分桶加权的启发式算法，大面积灰阶的封面会退化成主题高亮色。
+- 封面切块在 300×150 以下会挤，默认的 360×180 才是它设计时用的尺寸。
+- 部件自己的界面文字（配置页、右键菜单、提示气泡）目前只有中文。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
