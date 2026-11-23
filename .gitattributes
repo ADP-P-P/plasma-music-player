@@ -1,0 +1,15 @@
+# Normalise text files, keep line endings stable for scripts
+* text=auto
+
+*.sh text eol=lf
+*.qml text
+*.js text
+*.json text
+*.xml text
+*.md text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text

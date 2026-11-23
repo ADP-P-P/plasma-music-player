@@ -17,3 +17,10 @@ dist/
 .idea/
 .vscode/
 *.swp
+
+# QML 缓存
+*.qmlc
+*.jsc
+
+# 文件管理器
+.directory

@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+if ! command -v kpackagetool6 >/dev/null 2>&1; then
+    echo "找不到 kpackagetool6，请先安装 Plasma 6 的 kpackage 工具。" >&2
+    exit 1
+fi
+
 PLUGIN_ID="org.meteorimpact.musiccard"
 SRC="package/org.meteorimpact.musiccard"
 DEST="$HOME/.local/share/plasma/plasmoids"

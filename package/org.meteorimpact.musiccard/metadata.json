@@ -13,7 +13,7 @@
     "EnabledByDefault": true,
     "Icon": "multimedia-player",
     "Id": "org.meteorimpact.musiccard",
-    "License": "GPL-2.0-or-later",
+    "License": "MIT",
     "Name": "Music Card",
     "Name[zh_CN]": "音乐卡片",
     "Version": "1.0.0",

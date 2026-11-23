@@ -1,0 +1,2 @@
+# Only needed for dev/preview.py
+PySide6>=6.5
