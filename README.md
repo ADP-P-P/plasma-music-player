@@ -142,6 +142,7 @@ screenshots/                          images used in this README
 - Qt 6 Canvas cannot `drawImage()` a QML `Image` item; the draw is silently empty. Pass the URL string and let Canvas load it, then sample colours in `onImageLoaded`.
 - `Item` has had a `palette` property since Qt 6.6, so the custom palette passed to the cards is called `uiPalette`.
 - MPRIS position updates are coarse, so the bridge advances the position locally on a 250 ms timer and resynchronises on player events. Without that the progress bar jumps.
+- Since Qt 6.9, MultiEffect's colour adjustments are deltas: `saturation` 0 means unchanged and -1 is fully grey. The old `saturation: 1.0` (unchanged under the previous semantics) oversaturates covers on newer Qt, so `MaskedImage` now only rounds and blurs the cover and leaves its colours alone.
 
 ## Known limitations
 

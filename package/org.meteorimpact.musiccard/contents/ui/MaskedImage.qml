@@ -2,14 +2,16 @@ import QtQuick
 import QtQuick.Effects
 
 // 圆角图片 + 可选模糊（MultiEffect 做 blur + mask，封面、背景都用它）
+// 注意：这里只做几何（圆角遮罩、模糊），不绑定 brightness / saturation / contrast。
+// Qt 6.9 起 MultiEffect 的颜色调整改成了"增量"语义（saturation 0 = 不变，-1 = 全灰），
+// 旧写法 saturation: 1.0（旧语义 = 不变）在新 Qt 上会把封面拉成过饱和，和原图对不上。
+// 封面必须保持原色，所以干脆不碰颜色。
 Item {
     id: root
     property url source
     property int radius: 12
     property bool blurred: false
     property real blurAmount: 0.85
-    property real brightness: 0.0
-    property real saturation: 1.0
     property int decodeSize: 0
     property bool coverFill: true
     // "all" = 四角全圆；"left" = 只圆左边两角（做切块封面用）
@@ -61,8 +63,6 @@ Item {
         blurEnabled: root.blurred
         blur: root.blurAmount
         blurMax: 48
-        brightness: root.brightness
-        saturation: root.saturation
         maskEnabled: root.radius > 0
         maskSource: mask
         autoPaddingEnabled: false

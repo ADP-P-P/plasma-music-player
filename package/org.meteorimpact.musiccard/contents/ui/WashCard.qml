@@ -46,8 +46,6 @@ Item {
         source: card.hasArt ? card.bridge.artUrl : ""
         blurred: true
         blurAmount: 0.9
-        brightness: card.dark ? 0.0 : 0.32
-        saturation: 1.55
         decodeSize: 128
     }
     Rectangle {

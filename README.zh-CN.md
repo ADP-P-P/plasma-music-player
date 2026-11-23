@@ -142,6 +142,7 @@ screenshots/                          本文用到的截图
 - Qt 6 的 Canvas 不能 `drawImage()` 一个 QML `Image` 项，画进去是空的。要传 URL 字符串让 Canvas 自己异步加载，在 `onImageLoaded` 里取色。
 - Qt 6.6 起 `Item` 自带 `palette` 属性，所以传给外观的自定义色板叫 `uiPalette`。
 - MPRIS 的 position 更新很粗，桥接层用 250ms 定时器本地推进位置，再在播放器事件里重新同步，否则进度条会一跳一跳。
+- Qt 6.9 起 MultiEffect 的颜色调整是增量语义：`saturation` 0 表示不变，-1 是全灰。旧写法 `saturation: 1.0`（旧语义下等于不变）在新 Qt 上会把封面拉成过饱和、和原图对不上，所以 `MaskedImage` 现在只负责圆角和模糊，不动颜色。
 
 ## 已知限制
 
