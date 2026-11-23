@@ -1,6 +1,6 @@
 # 音乐卡片
 
-音乐卡片是一个 KDE Plasma 6 音乐部件，显示桌面正在播放的内容。只要播放器支持 MPRIS 就能用，Open Orpheus、Elisa、Chromium、Spotify、VLC 都不用额外配置。两种外观，右键菜单直接切换。颜色跟随 Plasma 主题，强调色从专辑封面里取。
+音乐卡片是一个 KDE Plasma 6 音乐部件，显示桌面正在播放的内容。只要播放器支持 MPRIS 就能用，Open Orpheus、Elisa、Chromium、Spotify、VLC 都不用额外配置。两种外观，右键菜单直接切换。颜色跟随 Plasma 主题，强调色从专辑封面里取。界面跟随系统语言，目前带英文和简体中文翻译。
 
 [English](README.md) | 简体中文
 
@@ -71,6 +71,20 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 | 显示专辑名 | 开 / 关 | 开 |
 | 显示音量控制 | 开 / 关 | 开 |
 
+## 翻译
+
+QML 里写英文原文，用 `i18n()` 查翻译。译文放在 `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`，Plasma 按系统语言自动选，所以部件本身没有语言设置。
+
+英文是源语言，不需要翻译文件。简体中文在 `po/zh_CN.po`。
+
+加一种语言：
+
+1. 把 `po/plasma_applet_org.meteorimpact.musiccard.pot` 复制成 `po/<lang>.po`，填好 `msgstr`。
+2. 跑 `./dev/build-locale.sh`，把翻译编译进部件包。
+3. 用 `./install.sh` 重装，再重启 plasmashell 让部件重新加载。
+
+`./dev/update-translations.sh` 会重新从 QML 抽字符串，用 `msgmerge` 合并进现有的 `.po`，然后重新编译翻译。两个脚本都要装 gettext。
+
 ## 不安装也能预览
 
 `dev/gallery` 会把两种外观的深浅两套配色、空闲态和面板紧凑条放在一张图里。`dev/preview.py` 用 PySide6 加载它，按真实尺寸存成 PNG：
@@ -80,7 +94,7 @@ python3 -m pip install -r dev/requirements.txt
 python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
 ```
 
-预览台通过 `dev/gallery/contents/ui/cards` 这个软链接引用部件本体，所以预览的就是最终安装的那份文件。
+预览台通过 `dev/gallery/contents/ui/cards` 这个软链接引用部件本体，所以预览的就是最终安装的那份文件。它也会按系统语言加载部件包里的翻译。
 
 在真实 Plasma 里单独调试一个部件：
 
@@ -104,9 +118,16 @@ package/org.meteorimpact.musiccard/   部件本体，可直接安装
   contents/ui/ColorUtils.js           HSL 归一化、主色采样、明暗判断
   contents/ui/Format.js               时间格式化
   contents/ui/assets/*.svg            单色图标
+  contents/locale/<lang>/LC_MESSAGES/ 编译好的翻译文件
+po/
+  plasma_applet_org.meteorimpact.musiccard.pot   翻译模板
+  zh_CN.po                            简体中文翻译
 dev/
   preview.py                          PySide6 离屏渲染
   gallery/                            深浅配色预览台，含空闲态和面板态
+  build-locale.sh                     把 po 编译进部件包
+  extract-strings.py                  从 i18n() 调用重抽模板
+  update-translations.sh              抽取、合并、重编
 prototype/                            A/B/C 三个方向的 HTML 原型
   assets/                             原型里用的示例封面
 screenshots/                          本文用到的截图
@@ -127,7 +148,7 @@ screenshots/                          本文用到的截图
 - 只用 MPRIS 能提供的东西：没有歌词、频谱、播放列表，这些得靠播放器自己的接口。
 - 封面取色是色相分桶加权的启发式算法，大面积灰阶的封面会退化成主题高亮色。
 - 封面切块在 300×150 以下会挤，默认的 360×180 才是它设计时用的尺寸。
-- 部件自己的界面文字（配置页、右键菜单、提示气泡）目前只有中文。
+- 目前只有英文和简体中文两种语言，其他语言回退到英文原文。
 
 ## 许可证
 

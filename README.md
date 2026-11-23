@@ -1,6 +1,6 @@
 # Music Card
 
-Music Card is a KDE Plasma 6 applet that shows what your desktop is playing. It reads any player that exposes MPRIS, so Open Orpheus, Elisa, Chromium, Spotify and VLC work without extra setup. There are two card designs, and a right-click switches between them. Colours follow the Plasma theme; the accent colour is sampled from the album cover.
+Music Card is a KDE Plasma 6 applet that shows what your desktop is playing. It reads any player that exposes MPRIS, so Open Orpheus, Elisa, Chromium, Spotify and VLC work without extra setup. There are two card designs, and a right-click switches between them. Colours follow the Plasma theme; the accent colour is sampled from the album cover. The interface follows your system language, with English and Simplified Chinese catalogs included.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -71,6 +71,20 @@ Right-click the applet and choose *Configure*.
 | Show album | on / off | on |
 | Show volume | on / off | on |
 
+## Translations
+
+The QML files carry English source text and call `i18n()` for the lookup. Catalogs live in `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`, and Plasma selects one from the system locale, so the applet has no language setting of its own.
+
+English is the source language and needs no catalog. Simplified Chinese is in `po/zh_CN.po`.
+
+To add a language:
+
+1. Copy `po/plasma_applet_org.meteorimpact.musiccard.pot` to `po/<lang>.po` and fill in the `msgstr` lines.
+2. Run `./dev/build-locale.sh` to compile the catalog into the package.
+3. Reinstall with `./install.sh` and restart plasmashell so the applet reloads.
+
+`./dev/update-translations.sh` re-extracts the strings from the QML, merges them into the existing `.po` files with `msgmerge`, and rebuilds the catalogs. Both scripts need gettext.
+
 ## Preview without installing
 
 `dev/gallery` renders both designs in dark and light themes, plus the idle state and the panel strip. `dev/preview.py` loads it in PySide6 and saves a PNG at the real size:
@@ -80,7 +94,7 @@ python3 -m pip install -r dev/requirements.txt
 python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
 ```
 
-The gallery imports the components through `dev/gallery/contents/ui/cards`, a symlink to `package/org.meteorimpact.musiccard/contents/ui`, so it previews the same files that get installed.
+The gallery imports the components through `dev/gallery/contents/ui/cards`, a symlink to `package/org.meteorimpact.musiccard/contents/ui`, so it previews the same files that get installed. The previewer also loads the packaged catalogs for your system language.
 
 To debug one applet inside a running Plasma session:
 
@@ -104,9 +118,16 @@ package/org.meteorimpact.musiccard/   the installable applet
   contents/ui/ColorUtils.js           HSL normalisation, dominant colour, light/dark test
   contents/ui/Format.js               time formatting
   contents/ui/assets/*.svg            monochrome icons
+  contents/locale/<lang>/LC_MESSAGES/ compiled translation catalogs
+po/
+  plasma_applet_org.meteorimpact.musiccard.pot   translation template
+  zh_CN.po                            Simplified Chinese translations
 dev/
   preview.py                          PySide6 offscreen renderer
   gallery/                            light/dark gallery with idle and panel states
+  build-locale.sh                     compile po files into the package
+  extract-strings.py                  rebuild the template from i18n() calls
+  update-translations.sh              extract, merge and rebuild
 prototype/                            HTML mock-ups of the three directions
   assets/                             sample covers used by the mock-ups
 screenshots/                          images used in this README
@@ -127,7 +148,7 @@ screenshots/                          images used in this README
 - The applet only shows what MPRIS provides: no lyrics, no spectrum, no playlist. Those need the player's own API.
 - Cover colour extraction is a weighted hue-bucket heuristic. Covers that are mostly grey fall back to the theme highlight colour.
 - The split design gets cramped below 300×150; the default 360×180 is the size it was designed for.
-- The applet's own UI strings (configuration page, context menu, tooltips) are currently Chinese only.
+- Only English and Simplified Chinese have catalogs. Other locales fall back to the English source text.
 
 ## License
 
