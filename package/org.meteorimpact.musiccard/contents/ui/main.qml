@@ -24,6 +24,12 @@ PlasmoidItem {
     readonly property string style: Plasmoid.configuration.style === "split" ? "split" : "wash"
     readonly property bool showAlbum: Plasmoid.configuration.showAlbum !== false
     readonly property bool showVolume: Plasmoid.configuration.showVolume !== false
+    // 顶栏紧凑条自己的显示开关，和桌面卡片互不影响
+    readonly property bool panelShowCover: Plasmoid.configuration.panelShowCover !== false
+    readonly property bool panelShowTitle: Plasmoid.configuration.panelShowTitle !== false
+    readonly property bool panelShowPrevNext: Plasmoid.configuration.panelShowPrevNext !== false
+    readonly property bool panelShowProgress: Plasmoid.configuration.panelShowProgress !== false
+    readonly property bool panelShowBackground: Plasmoid.configuration.panelShowBackground !== false
 
     PlayerBridge { id: playerBridge }
 
@@ -64,6 +70,11 @@ PlasmoidItem {
     compactRepresentation: CompactCard {
         bridge: playerBridge
         uiPalette: root.uiPalette
+        showCover: root.panelShowCover
+        showTitle: root.panelShowTitle
+        showPrevNext: root.panelShowPrevNext
+        showProgress: root.panelShowProgress
+        showBackground: root.panelShowBackground
     }
 
     fullRepresentation: Item {

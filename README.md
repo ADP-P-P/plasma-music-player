@@ -4,7 +4,7 @@ Music Card is a KDE Plasma 6 applet that shows what your desktop is playing. It 
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-![Both designs in light and dark themes, the idle state and the panel strip](screenshots/gallery.png)
+![Both designs in light and dark themes, the idle state and the responsive panel strip](screenshots/gallery.png)
 
 ## Two designs
 
@@ -28,7 +28,7 @@ Clicking the cover raises the player's own window. Double-clicking an empty part
 
 The applet follows the player that is actually playing. If nothing is playing it keeps the current track instead of jumping to an empty player. When the last player disappears, the card stays on screen showing "Nothing playing", with the controls greyed out.
 
-In a panel or the system tray the card shrinks to a compact strip: cover, title, previous, play/pause, next, and a thin progress line along the bottom.
+In a panel the card becomes a compact strip: cover, title, previous, play/pause and next, with a thin progress line. The strip adapts to the space it gets: on a narrower panel it drops the previous/next buttons, then the title, and finally shows only the cover; on a shorter panel it scales down. Everything stays clipped inside the applet, so it cannot overlap the widgets next to it.
 
 ## Requirements
 
@@ -63,7 +63,21 @@ The uninstaller removes the applet only; your desktop layout stays as it is.
 
 ## Configuration
 
-Right-click the applet and choose *Configure*.
+Right-click the applet and choose *Configure*. The dialog has two pages, so the panel strip and the desktop card are configured separately.
+
+### Panel
+
+| Option | Values | Default |
+|---|---|---|
+| Show cover | on / off | on |
+| Show track title | on / off | on |
+| Show previous/next | on / off | on |
+| Show progress line | on / off | on |
+| Show rounded background | on / off | on |
+
+When the panel is too narrow, the track title and previous/next buttons hide automatically; at the narrowest the strip shows only the cover. The height follows the panel, so a short panel scales the whole strip down instead of spilling over the panel edge.
+
+### Desktop
 
 | Option | Values | Default |
 |---|---|---|
@@ -87,7 +101,7 @@ To add a language:
 
 ## Preview without installing
 
-`dev/gallery` renders both designs in dark and light themes, plus the idle state and the panel strip. `dev/preview.py` loads it in PySide6 and saves a PNG at the real size:
+`dev/gallery` renders both designs in dark and light themes, plus the idle state and the panel strip at several widths and heights. `dev/preview.py` loads it in PySide6 and saves a PNG at the real size:
 
 ```bash
 python3 -m pip install -r dev/requirements.txt
@@ -108,12 +122,14 @@ plasmawindowed org.meteorimpact.musiccard
 package/org.meteorimpact.musiccard/   the installable applet
   metadata.json
   contents/config/main.xml            configuration keys
-  contents/config/config.qml          registers the configuration page
+  contents/config/config.qml          registers the two configuration pages
   contents/ui/main.qml                PlasmoidItem, context actions, both representations
   contents/ui/PlayerBridge.qml        MPRIS bridge: player selection, position, controls
   contents/ui/WashCard.qml            cover wash design
   contents/ui/SplitCard.qml           cover split design
-  contents/ui/CompactCard.qml         panel strip
+  contents/ui/CompactCard.qml         responsive panel strip
+  contents/ui/configPanel.qml         panel settings page
+  contents/ui/configDesktop.qml       desktop settings page
   contents/ui/*.qml                   shared pieces (cover, seek bar, volume, buttons)
   contents/ui/ColorUtils.js           HSL normalisation, dominant colour, light/dark test
   contents/ui/Format.js               time formatting
@@ -143,6 +159,7 @@ screenshots/                          images used in this README
 - `Item` has had a `palette` property since Qt 6.6, so the custom palette passed to the cards is called `uiPalette`.
 - MPRIS position updates are coarse, so the bridge advances the position locally on a 250 ms timer and resynchronises on player events. Without that the progress bar jumps.
 - Since Qt 6.9, MultiEffect's colour adjustments are deltas: `saturation` 0 means unchanged and -1 is fully grey. The old `saturation: 1.0` (unchanged under the previous semantics) oversaturates covers on newer Qt, so `MaskedImage` now only rounds and blurs the cover and leaves its colours alone.
+- A panel applet's compact representation only gets a useful size from the `Layout.*` attached properties on its root item. Without them the panel treats the applet as an icon-sized square, which squeezed the strip to 43 px in a 51 px panel and let its controls draw over the neighbouring widget. `CompactCard` now declares `Layout.minimumWidth`, `Layout.preferredWidth` and friends.
 
 ## Known limitations
 
@@ -150,6 +167,7 @@ screenshots/                          images used in this README
 - Cover colour extraction is a weighted hue-bucket heuristic. Covers that are mostly grey fall back to the theme highlight colour.
 - The split design gets cramped below 300×150; the default 360×180 is the size it was designed for.
 - Only English and Simplified Chinese have catalogs. Other locales fall back to the English source text.
+- The compact strip is tuned for horizontal panels. In a vertical panel the width is limited to the panel thickness, so it collapses to just the cover.
 
 ## License
 

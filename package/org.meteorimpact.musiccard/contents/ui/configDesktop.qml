@@ -4,9 +4,8 @@ import QtQuick.Layouts
 
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents3
 
+// 桌面外观设置页：只有桌面上的完整卡片会用到这些选项
 KCM.SimpleKCM {
     id: page
 

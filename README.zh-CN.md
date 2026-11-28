@@ -4,7 +4,7 @@
 
 [English](README.md) | 简体中文
 
-![两种外观的深浅配色、空闲态和面板紧凑条](screenshots/gallery.png)
+![两种外观的深浅配色、空闲态和自适应面板紧凑条](screenshots/gallery.png)
 
 ## 两种外观
 
@@ -28,7 +28,7 @@
 
 部件会跟着正在播放的那个播放器走。没有播放器在播时保留当前曲目，不会跳到另一个空的播放器。最后一个播放器退出后，卡片仍然留在桌面上，显示「未在播放」，控件置灰。
 
-放进面板或系统托盘时会变成紧凑条：封面、标题、上一首、播放/暂停、下一首，底部一条细进度线。
+放进面板会变成紧凑条：封面、歌名、上一首、播放/暂停、下一首，底部一条细进度线。紧凑条会按拿到的空间自适应：顶栏变窄时依次收起上一首/下一首、歌名，最窄只剩封面；顶栏变矮时整体缩小。所有内容都裁在部件范围内，不会盖到相邻部件上。
 
 ## 环境要求
 
@@ -63,7 +63,21 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 
 ## 配置
 
-右键部件，选「配置」。
+右键部件，选「配置」。设置对话框分「顶栏」和「桌面」两页，两边的选项互不影响。
+
+### 顶栏
+
+| 项 | 取值 | 默认 |
+|---|---|---|
+| 显示专辑封面 | 开 / 关 | 开 |
+| 显示歌曲名称 | 开 / 关 | 开 |
+| 显示上一首/下一首 | 开 / 关 | 开 |
+| 显示进度线 | 开 / 关 | 开 |
+| 显示圆角底色 | 开 / 关 | 开 |
+
+顶栏空间不足时，歌曲名称和上一首/下一首会自动收起，最窄只剩封面；顶栏变矮时整体缩小，不会盖到相邻部件上。
+
+### 桌面
 
 | 项 | 取值 | 默认 |
 |---|---|---|
@@ -87,7 +101,7 @@ QML 里写英文原文，用 `i18n()` 查翻译。译文放在 `package/org.mete
 
 ## 不安装也能预览
 
-`dev/gallery` 会把两种外观的深浅两套配色、空闲态和面板紧凑条放在一张图里。`dev/preview.py` 用 PySide6 加载它，按真实尺寸存成 PNG：
+`dev/gallery` 会把两种外观的深浅两套配色、空闲态，以及几种不同宽高的面板紧凑条放在一张图里。`dev/preview.py` 用 PySide6 加载它，按真实尺寸存成 PNG：
 
 ```bash
 python3 -m pip install -r dev/requirements.txt
@@ -108,12 +122,14 @@ plasmawindowed org.meteorimpact.musiccard
 package/org.meteorimpact.musiccard/   部件本体，可直接安装
   metadata.json
   contents/config/main.xml            配置项定义
-  contents/config/config.qml          注册配置页
+  contents/config/config.qml          注册两个配置页
   contents/ui/main.qml                PlasmoidItem、右键动作、两种 representation
   contents/ui/PlayerBridge.qml        MPRIS 桥：播放器选择、进度、控制方法
   contents/ui/WashCard.qml            封面晕染外观
   contents/ui/SplitCard.qml           封面切块外观
-  contents/ui/CompactCard.qml         面板紧凑条
+  contents/ui/CompactCard.qml         自适应面板紧凑条
+  contents/ui/configPanel.qml         顶栏设置页
+  contents/ui/configDesktop.qml       桌面设置页
   contents/ui/*.qml                   共用组件（封面、进度条、音量、按钮）
   contents/ui/ColorUtils.js           HSL 归一化、主色采样、明暗判断
   contents/ui/Format.js               时间格式化
@@ -143,6 +159,7 @@ screenshots/                          本文用到的截图
 - Qt 6.6 起 `Item` 自带 `palette` 属性，所以传给外观的自定义色板叫 `uiPalette`。
 - MPRIS 的 position 更新很粗，桥接层用 250ms 定时器本地推进位置，再在播放器事件里重新同步，否则进度条会一跳一跳。
 - Qt 6.9 起 MultiEffect 的颜色调整是增量语义：`saturation` 0 表示不变，-1 是全灰。旧写法 `saturation: 1.0`（旧语义下等于不变）在新 Qt 上会把封面拉成过饱和、和原图对不上，所以 `MaskedImage` 现在只负责圆角和模糊，不动颜色。
+- 面板紧凑表示的尺寸由根节点上的 `Layout.*` 附加属性决定。不声明这组属性时，面板会把它当成图标大小的方块：之前 51px 高的顶栏只给紧凑条 43px 宽，内容就画到相邻部件上了。`CompactCard` 现在声明了 `Layout.minimumWidth`、`Layout.preferredWidth` 等尺寸提示。
 
 ## 已知限制
 
@@ -150,6 +167,7 @@ screenshots/                          本文用到的截图
 - 封面取色是色相分桶加权的启发式算法，大面积灰阶的封面会退化成主题高亮色。
 - 封面切块在 300×150 以下会挤，默认的 360×180 才是它设计时用的尺寸。
 - 目前只有英文和简体中文两种语言，其他语言回退到英文原文。
+- 紧凑条主要按水平面板调优。竖排面板里宽度会被限制成面板厚度，因此只会显示封面。
 
 ## 许可证
 

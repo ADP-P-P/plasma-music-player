@@ -14,5 +14,21 @@
     <entry name="showVolume" type="Bool">
       <default>true</default>
     </entry>
+    <!-- 顶栏紧凑条：与桌面卡片分开控制 -->
+    <entry name="panelShowCover" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelShowTitle" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelShowPrevNext" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelShowProgress" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelShowBackground" type="Bool">
+      <default>true</default>
+    </entry>
   </group>
 </kcfg>

@@ -44,14 +44,32 @@ Item {
     Cards.WashCard { x: 40; y: 566; width: 360; height: 180; bridge: null; uiPalette: gallery.darkPalette }
     Cards.SplitCard { x: 440; y: 566; width: 360; height: 180; bridge: null; uiPalette: gallery.darkPalette }
 
-    Text { x: 40; y: 776; text: "面板紧凑条（深 / 浅）"; color: "#7d8492"; font.pixelSize: 10 }
-    Cards.CompactCard { x: 40; y: 796; width: 246; height: 40; bridge: bridge; uiPalette: gallery.darkPalette }
-    Rectangle { x: 300; y: 788; width: 266; height: 56; radius: 12; color: "#eef0f4" }
-    Cards.CompactCard { x: 310; y: 796; width: 246; height: 40; bridge: bridge; uiPalette: gallery.lightPalette }
+    Text {
+        x: 40; y: 776
+        text: "面板紧凑条（240 完整 / 180 收起上一首下一首 / 120 封面+播放 / 64 仅封面）"
+        color: "#7d8492"; font.pixelSize: 10
+    }
+    Cards.CompactCard { x: 40; y: 800; width: 240; height: 40; bridge: bridge; uiPalette: gallery.darkPalette }
+    Cards.CompactCard { x: 300; y: 800; width: 180; height: 40; bridge: bridge; uiPalette: gallery.darkPalette }
+    Cards.CompactCard { x: 500; y: 800; width: 120; height: 40; bridge: bridge; uiPalette: gallery.darkPalette }
+    Cards.CompactCard { x: 640; y: 800; width: 64; height: 40; bridge: bridge; uiPalette: gallery.darkPalette }
+    Text { x: 40; y: 846; text: "240×40 · 完整"; color: "#7d8492"; font.pixelSize: 10 }
+    Text { x: 300; y: 846; text: "180×40 · 无上一首/下一首"; color: "#7d8492"; font.pixelSize: 10 }
+    Text { x: 500; y: 846; text: "120×40 · 封面 + 播放"; color: "#7d8492"; font.pixelSize: 10 }
+    Text { x: 640; y: 846; text: "64×40 · 仅封面"; color: "#7d8492"; font.pixelSize: 10 }
+
+    Text { x: 40; y: 874; text: "顶栏较矮时整体缩小（深 / 浅）"; color: "#7d8492"; font.pixelSize: 10 }
+    Cards.CompactCard { x: 40; y: 898; width: 240; height: 28; bridge: bridge; uiPalette: gallery.darkPalette }
+    Cards.CompactCard { x: 300; y: 898; width: 240; height: 20; bridge: bridge; uiPalette: gallery.darkPalette }
+    Rectangle { x: 552; y: 890; width: 256; height: 56; radius: 12; color: "#eef0f4" }
+    Cards.CompactCard { x: 560; y: 898; width: 240; height: 40; bridge: bridge; uiPalette: gallery.lightPalette }
+    Text { x: 40; y: 950; text: "240×28"; color: "#7d8492"; font.pixelSize: 10 }
+    Text { x: 300; y: 950; text: "240×20"; color: "#7d8492"; font.pixelSize: 10 }
+    Text { x: 560; y: 950; text: "240×40 · 浅色"; color: "#5d6470"; font.pixelSize: 10 }
 
     Text {
-        x: 40; y: 872
-        text: "实际尺寸：桌面卡片 360×180（最小 300×150）· 面板紧凑条 246×40。"
+        x: 40; y: 982
+        text: "实际尺寸：桌面卡片 360×180（最小 300×150）· 面板紧凑条 240×40；面板变窄时自动收起，元素不会画到控件外。"
         color: "#5f6672"; font.pixelSize: 11
     }
 }

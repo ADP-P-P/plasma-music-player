@@ -3,11 +3,36 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import "ColorUtils.js" as ColorUtils
 
-// 面板紧凑条（只用 A 的语言）：封面 + 标题 + 上一首/播放/下一首，底部一条 2px 进度
+// 面板紧凑条：宽高自适应。
+// 宽度够时是「封面 + 歌名 + 上一首/播放/下一首」；
+// 变窄时依次收起上一首/下一首、歌名，最窄只剩封面，绝不画到相邻控件上。
 Item {
     id: compact
     property var bridge
     property var uiPalette
+
+    // 顶栏设置页的开关，由 main.qml 传入；gallery 里默认全开
+    property bool showCover: true
+    property bool showTitle: true
+    property bool showPrevNext: true
+    property bool showProgress: true
+    property bool showBackground: true
+
+    // 把这组 Layout 尺寸提示交给 Plasma 面板。
+    // 没有它们时面板会把紧凑条当成和面板等高的小方块（之前顶栏里只有 43×43），
+    // 内容就会溢出到相邻的应用菜单上。
+    Layout.minimumWidth: 96
+    Layout.minimumHeight: 20
+    Layout.preferredWidth: 240
+    Layout.preferredHeight: 40
+    Layout.maximumWidth: 400
+    Layout.maximumHeight: 64
+    Layout.fillWidth: false
+    Layout.fillHeight: false
+
+    implicitWidth: 240
+    implicitHeight: 40
+    clip: true
 
     readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
     readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
@@ -19,101 +44,167 @@ Item {
     readonly property bool hasArt: !idle && bridge.artUrl.length > 0
     readonly property string titleText: idle ? i18n("Nothing playing") : bridge.track
 
-    implicitWidth: 246
-    implicitHeight: 40
+    // 所有尺寸都从实际高度推导：顶栏再矮也只是缩小，不会撑破面板
+    readonly property real edge: Math.max(3, Math.min(9, Math.round(height * 0.14)))
+    readonly property real gap: Math.max(4, Math.min(8, Math.round(height * 0.17)))
+    readonly property real innerHeight: Math.max(14, height - edge * 2)
+    readonly property real artSize: Math.max(14, Math.min(32, innerHeight))
+    readonly property real transportSize: Math.max(14, Math.min(27, innerHeight))
+    readonly property real artRadius: Math.max(4, Math.min(8, artSize * 0.24))
+    readonly property real bgRadius: Math.max(4, Math.min(11, height / 2))
+    readonly property real titleSize: Math.max(10, Math.min(13, Math.round(height * 0.30)))
+    readonly property real artIconSize: Math.max(8, Math.round(artSize * 0.46))
+    readonly property real transportIconSize: Math.max(8, Math.round(transportSize * 0.48))
 
+    readonly property real innerWidth: Math.max(0, width - edge * 2)
+    readonly property bool coverVisible: showCover && width >= artSize + edge * 2
+    readonly property real coverBlock: coverVisible ? artSize + gap : 0
+
+    // 播放键至少要放得下；再窄就只剩封面（用户可点开完整卡片）
+    readonly property bool controlsVisible: width >= 80 && innerWidth - coverBlock >= transportSize
+    // 上一首/下一首只在给歌名留够空间时才出现，否则先收起它们
+    readonly property bool prevNextVisible: controlsVisible && showPrevNext
+        && innerWidth - coverBlock - (3 * transportSize + 2 * gap) - gap >= 40
+    readonly property real controlsWidth: controlsVisible
+        ? (prevNextVisible ? 3 * transportSize + 2 * gap : transportSize)
+        : 0
+    readonly property real titleRoom: innerWidth - coverBlock
+        - (controlsVisible ? controlsWidth + gap : 0)
+    readonly property bool titleVisible: showTitle && titleRoom >= 40
+    // 歌名被挤掉、卡片又很窄时，把封面和播放键作为一组居中，避免中间空一大块
+    readonly property bool centeredControls: !titleVisible && width < 140
+    readonly property real rowGroupWidth: (coverVisible ? artSize : 0)
+        + (coverVisible && controlsVisible ? gap : 0)
+        + (controlsVisible ? controlsWidth : 0)
+
+    // 底板：不显示时整张卡片透明，只留内容和进度线
     Rectangle {
         anchors.fill: parent
-        radius: 11
-        color: ColorUtils.alpha(textColor, 0.07)
+        radius: compact.bgRadius
+        visible: compact.showBackground
+        color: ColorUtils.alpha(compact.textColor, 0.07)
         border.width: 1
-        border.color: ColorUtils.alpha(textColor, 0.06)
+        border.color: ColorUtils.alpha(compact.textColor, 0.06)
     }
 
-    RowLayout {
+    Item {
+        id: content
         anchors.fill: parent
-        anchors.leftMargin: 7
-        anchors.rightMargin: 7
-        anchors.topMargin: 5
-        anchors.bottomMargin: 7
-        spacing: 8
+        anchors.leftMargin: compact.edge
+        anchors.rightMargin: compact.edge
 
+        // 封面
         Item {
-            Layout.preferredWidth: 28
-            Layout.preferredHeight: 28
+            id: cover
+            width: compact.artSize
+            height: compact.artSize
+            visible: compact.coverVisible
+            y: (content.height - height) / 2
+            // 只剩封面时居中；封面+播放键的小组合也居中，否则靠左
+            x: compact.centeredControls
+                ? (content.width - compact.rowGroupWidth) / 2
+                : (compact.titleVisible || compact.controlsVisible)
+                    ? 0
+                    : (content.width - width) / 2
+
             Rectangle {
                 anchors.fill: parent
-                radius: 7
+                radius: compact.artRadius
                 visible: !compact.hasArt
                 color: ColorUtils.alpha(compact.textColor, 0.08)
             }
             MaskedImage {
                 anchors.fill: parent
-                radius: 7
+                radius: Math.round(compact.artRadius)
                 source: compact.hasArt ? compact.bridge.artUrl : ""
-                decodeSize: 64
+                decodeSize: Math.max(64, Math.ceil(compact.artSize * 2))
             }
             TintedIcon {
                 anchors.centerIn: parent
                 visible: !compact.hasArt
                 source: "assets/note.svg"
                 color: compact.faintColor
-                iconSize: 14
+                iconSize: compact.artIconSize
             }
         }
 
+        // 歌名：宽度由左右锚点算出，超长就省略号，不会被按钮盖住
         Text {
-            Layout.fillWidth: true
-            Layout.alignment: Qt.AlignVCenter
+            id: title
+            visible: compact.titleVisible
+            anchors.left: compact.coverVisible ? cover.right : parent.left
+            anchors.right: compact.controlsVisible ? controls.left : parent.right
+            anchors.leftMargin: compact.coverVisible ? compact.gap : 0
+            anchors.rightMargin: compact.controlsVisible ? compact.gap : 0
+            anchors.verticalCenter: parent.verticalCenter
             text: compact.titleText
             color: compact.idle ? compact.faintColor : compact.textColor
-            font.pixelSize: 12
+            font.pixelSize: compact.titleSize
             font.weight: Font.DemiBold
             maximumLineCount: 1
             elide: Text.ElideRight
+            clip: true
         }
 
-        IconButton {
-            iconSource: "assets/prev.svg"
-            iconColor: compact.faintColor
-            hoverColor: compact.hoverColor
-            iconSize: 12
-            buttonSize: 21
-            tooltip: i18n("Previous")
-            enabled: !!(compact.bridge && compact.bridge.canGoPrevious)
-            onClicked: compact.bridge.previous()
-        }
-        Item {
-            Layout.preferredWidth: 25
-            Layout.preferredHeight: 25
-            Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                color: compact.idle ? ColorUtils.alpha(compact.textColor, 0.18) : compact.textColor
+        // 播放控制：窄时只留播放键，够宽才加回上一首/下一首
+        Row {
+            id: controls
+            spacing: compact.gap
+            height: compact.transportSize
+            visible: compact.controlsVisible
+            y: (content.height - height) / 2
+            x: compact.centeredControls
+                ? (compact.coverVisible
+                    ? cover.x + cover.width + compact.gap
+                    : (content.width - implicitWidth) / 2)
+                : (compact.coverVisible || compact.titleVisible)
+                    ? content.width - implicitWidth
+                    : (content.width - implicitWidth) / 2
+
+            IconButton {
+                visible: compact.prevNextVisible
+                iconSource: "assets/prev.svg"
+                iconColor: compact.faintColor
+                hoverColor: compact.hoverColor
+                iconSize: compact.transportIconSize
+                buttonSize: compact.transportSize
+                tooltip: i18n("Previous")
+                enabled: !!(compact.bridge && compact.bridge.canGoPrevious)
+                onClicked: compact.bridge.previous()
             }
-            TintedIcon {
-                anchors.centerIn: parent
-                source: (compact.bridge && compact.bridge.playing) ? "assets/pause.svg" : "assets/play.svg"
-                color: compact.bgColor
-                iconSize: 12
-                opacity: compact.idle ? 0.5 : 1.0
+            Item {
+                width: compact.transportSize
+                height: compact.transportSize
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: compact.idle ? ColorUtils.alpha(compact.textColor, 0.18) : compact.textColor
+                }
+                TintedIcon {
+                    anchors.centerIn: parent
+                    source: (compact.bridge && compact.bridge.playing) ? "assets/pause.svg" : "assets/play.svg"
+                    color: compact.bgColor
+                    iconSize: compact.transportIconSize
+                    opacity: compact.idle ? 0.5 : 1.0
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    enabled: compact.bridge && compact.bridge.canControl
+                    onClicked: compact.bridge.playPause()
+                }
             }
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                enabled: compact.bridge && compact.bridge.canControl
-                onClicked: compact.bridge.playPause()
+            IconButton {
+                visible: compact.prevNextVisible
+                iconSource: "assets/next.svg"
+                iconColor: compact.faintColor
+                hoverColor: compact.hoverColor
+                iconSize: compact.transportIconSize
+                buttonSize: compact.transportSize
+                tooltip: i18n("Next")
+                enabled: !!(compact.bridge && compact.bridge.canGoNext)
+                onClicked: compact.bridge.next()
             }
-        }
-        IconButton {
-            iconSource: "assets/next.svg"
-            iconColor: compact.faintColor
-            hoverColor: compact.hoverColor
-            iconSize: 12
-            buttonSize: 21
-            tooltip: i18n("Next")
-            enabled: !!(compact.bridge && compact.bridge.canGoNext)
-            onClicked: compact.bridge.next()
         }
     }
 
@@ -127,8 +218,8 @@ Item {
         anchors.bottomMargin: 1
         height: 2
         radius: 1
-        color: ColorUtils.alpha(textColor, 0.13)
-        visible: !compact.idle
+        color: ColorUtils.alpha(compact.textColor, 0.13)
+        visible: compact.showProgress && !compact.idle
     }
     Rectangle {
         anchors.left: parent.left
@@ -139,6 +230,6 @@ Item {
         height: 2
         radius: 1
         color: compact.textColor
-        visible: !compact.idle
+        visible: compact.showProgress && !compact.idle
     }
 }
