@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Extract i18n() strings from the applet's QML and write a gettext template.
+"""Extract translatable strings from the applet's QML and write a gettext template.
+
+Supports the i18n forms that can appear in Plasma QML:
+i18n("text"), i18nc("context", "text"), i18nd("domain", "text"),
+i18ndc("domain", "context", "text"), xi18n("text") and xi18nc("context", "text").
+The message text is the last string literal before any runtime arguments.
 
 Usage:
     python3 dev/extract-strings.py > po/plasma_applet_org.meteorimpact.musiccard.pot
@@ -13,7 +18,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "package" / "org.meteorimpact.musiccard" / "contents"
-PATTERN = re.compile(r'i18n\(\s*"((?:[^"\\]|\\.)*)"')
+# 匹配 i18n 家族里带一个消息文本的调用；上下文/域名参数只用于查找，不进 POT。
+# 末尾允许跟运行参数，例如 i18n("Track: %1", track)。
+PATTERN = re.compile(
+    r'\b(?:i18ndc|i18nd|i18nc|xi18nc|xi18n|i18n)\s*\('
+    r'\s*(?:"(?:[^"\\]|\\.)*"\s*,\s*)*'
+    r'"(?P<text>(?:[^"\\]|\\.)*)"'
+    r'\s*(?:,[^)]*)?\)'
+)
 
 entries: dict[str, list[str]] = {}
 
@@ -24,7 +36,7 @@ for path in sorted(SRC.rglob("*.qml")):
         for match in PATTERN.finditer(line):
             if 0 <= comment < match.start():
                 continue
-            text = ast.literal_eval('"' + match.group(1) + '"')
+            text = ast.literal_eval('"' + match.group("text") + '"')
             entries.setdefault(text, []).append(f"{rel}:{lineno}")
 
 

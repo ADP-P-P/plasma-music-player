@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-music-player 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 00:25+0800\n"
+"POT-Creation-Date: 2026-11-29 02:17+0800\n"
 "PO-Revision-Date: 2026-11-29 00:26+0800\n"
 "Last-Translator: meteorimpact <meteorimpact@foxmail.com>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -31,13 +31,13 @@ msgstr "桌面"
 msgid "Nothing playing"
 msgstr "未在播放"
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:158
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:171
 #: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:156
 #: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:199
 msgid "Previous"
 msgstr "上一首"
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:191
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:204
 #: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:174
 #: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:217
 msgid "Next"
@@ -120,7 +120,8 @@ msgstr "圆角底色"
 msgid ""
 "When the panel is too narrow, the track title and previous/next buttons hide "
 "automatically so nothing overlaps neighbouring widgets."
-msgstr "顶栏空间不足时，歌曲名称和上一首/下一首会自动收起，避免与相邻控件重叠。"
+msgstr ""
+"顶栏空间不足时，歌曲名称和上一首/下一首会自动收起，避免与相邻控件重叠。"
 
 #: package/org.meteorimpact.musiccard/contents/ui/main.qml:48
 msgid "Switch to cover wash"

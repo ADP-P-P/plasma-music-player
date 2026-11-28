@@ -87,7 +87,7 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 
 ## 翻译
 
-QML 里写英文原文，用 `i18n()` 查翻译。译文放在 `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`，Plasma 按系统语言自动选，所以部件本身没有语言设置。
+QML 里写英文原文，用 `i18n()` 查翻译；需要上下文、域名或富文本时也可以用 `i18nc()`、`i18nd()`、`xi18n()`。译文放在 `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`，Plasma 按系统语言自动选，所以部件本身没有语言设置。
 
 英文是源语言，不需要翻译文件。简体中文在 `po/zh_CN.po`。
 
@@ -95,9 +95,9 @@ QML 里写英文原文，用 `i18n()` 查翻译。译文放在 `package/org.mete
 
 1. 把 `po/plasma_applet_org.meteorimpact.musiccard.pot` 复制成 `po/<lang>.po`，填好 `msgstr`。
 2. 跑 `./dev/build-locale.sh`，把翻译编译进部件包。
-3. 用 `./install.sh` 重装，再重启 plasmashell 让部件重新加载。
+3. 用 `./install.sh` 重装，再重启 plasmashell 让部件重新加载 QML 和翻译。
 
-`./dev/update-translations.sh` 会重新从 QML 抽字符串，用 `msgmerge` 合并进现有的 `.po`，然后重新编译翻译。两个脚本都要装 gettext。
+`./install.sh` 安装前会按 `po/*.po` 重新编译翻译，包里的 `.mo` 不会落后于译文。`./dev/check-translations.sh` 会检查 QML 里的每条文案是否都进了 `.po`，并报告未翻译或模糊的条目；`./dev/update-translations.sh` 会自动完成抽取、`msgmerge` 合并、检查和重新编译，缺翻译时会直接失败，避免悄悄装出英文界面。这些脚本都要装 gettext。
 
 ## 不安装也能预览
 
@@ -142,8 +142,9 @@ dev/
   preview.py                          PySide6 离屏渲染
   gallery/                            深浅配色预览台，含空闲态和面板态
   build-locale.sh                     把 po 编译进部件包
-  extract-strings.py                  从 i18n() 调用重抽模板
-  update-translations.sh              抽取、合并、重编
+  extract-strings.py                  从 i18n 家族调用重抽模板
+  check-translations.sh               检查缺失、未翻译和模糊条目
+  update-translations.sh              抽取、合并、检查、重编
 prototype/                            A/B/C 三个方向的 HTML 原型
   assets/                             原型里用的示例封面
 screenshots/                          本文用到的截图

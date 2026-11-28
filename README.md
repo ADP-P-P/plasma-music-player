@@ -87,7 +87,7 @@ When the panel is too narrow, the track title and previous/next buttons hide aut
 
 ## Translations
 
-The QML files carry English source text and call `i18n()` for the lookup. Catalogs live in `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`, and Plasma selects one from the system locale, so the applet has no language setting of its own.
+The QML files carry English source text and call `i18n()` for the lookup; `i18nc()`, `i18nd()` and `xi18n()` are supported too where a context, domain or rich text is needed. Catalogs live in `package/org.meteorimpact.musiccard/contents/locale/<lang>/LC_MESSAGES/`, and Plasma selects one from the system locale, so the applet has no language setting of its own.
 
 English is the source language and needs no catalog. Simplified Chinese is in `po/zh_CN.po`.
 
@@ -95,9 +95,9 @@ To add a language:
 
 1. Copy `po/plasma_applet_org.meteorimpact.musiccard.pot` to `po/<lang>.po` and fill in the `msgstr` lines.
 2. Run `./dev/build-locale.sh` to compile the catalog into the package.
-3. Reinstall with `./install.sh` and restart plasmashell so the applet reloads.
+3. Reinstall with `./install.sh` and restart plasmashell so the applet reloads both the QML and the catalog.
 
-`./dev/update-translations.sh` re-extracts the strings from the QML, merges them into the existing `.po` files with `msgmerge`, and rebuilds the catalogs. Both scripts need gettext.
+`./install.sh` rebuilds the catalogs from `po/*.po` before installing, so the packaged `.mo` cannot lag behind the translations. `./dev/check-translations.sh` checks that every QML string is present in each `.po` and reports untranslated or fuzzy entries; `./dev/update-translations.sh` re-extracts the strings, merges them with `msgmerge`, runs that check and rebuilds the catalogs. If a string is missing a translation the update stops instead of silently shipping English. These scripts need gettext.
 
 ## Preview without installing
 
@@ -142,8 +142,9 @@ dev/
   preview.py                          PySide6 offscreen renderer
   gallery/                            light/dark gallery with idle and panel states
   build-locale.sh                     compile po files into the package
-  extract-strings.py                  rebuild the template from i18n() calls
-  update-translations.sh              extract, merge and rebuild
+  extract-strings.py                  rebuild the template from i18n-family calls
+  check-translations.sh               check for missing, untranslated or fuzzy entries
+  update-translations.sh              extract, merge, check and rebuild
 prototype/                            HTML mock-ups of the three directions
   assets/                             sample covers used by the mock-ups
 screenshots/                          images used in this README

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-music-player 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 00:25+0800\n"
+"POT-Creation-Date: 2026-11-29 02:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,13 +30,13 @@ msgstr ""
 msgid "Nothing playing"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:158
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:171
 #: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:156
 #: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:199
 msgid "Previous"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:191
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:204
 #: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:174
 #: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:217
 msgid "Next"

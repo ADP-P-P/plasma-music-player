@@ -44,6 +44,22 @@ def install_translator(view):
     engine.globalObject().setProperty("_catalog", engine.newQObject(catalog))
     translate = engine.evaluate("(function(text) { return _catalog.translate(text); })")
     view.rootContext().setContextProperty("i18n", translate)
+    # QML 里常见的 i18n 变体；预览器只需要拿到消息文本，上下文/域名参数忽略
+    view.rootContext().setContextProperty(
+        "i18nc", engine.evaluate("(function(context, text) { return _catalog.translate(text); })")
+    )
+    view.rootContext().setContextProperty(
+        "i18nd", engine.evaluate("(function(domain, text) { return _catalog.translate(text); })")
+    )
+    view.rootContext().setContextProperty(
+        "i18ndc", engine.evaluate("(function(domain, context, text) { return _catalog.translate(text); })")
+    )
+    view.rootContext().setContextProperty(
+        "xi18n", engine.evaluate("(function(text) { return _catalog.translate(text); })")
+    )
+    view.rootContext().setContextProperty(
+        "xi18nc", engine.evaluate("(function(context, text) { return _catalog.translate(text); })")
+    )
     return catalog
 
 
