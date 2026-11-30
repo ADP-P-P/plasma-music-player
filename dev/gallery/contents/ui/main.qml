@@ -67,9 +67,18 @@ Item {
     Text { x: 300; y: 950; text: "240×20"; color: "#7d8492"; font.pixelSize: 10 }
     Text { x: 560; y: 950; text: "240×40 · 浅色"; color: "#5d6470"; font.pixelSize: 10 }
 
+    Text { x: 820; y: 874; text: "自定义 300×40 · 字号 16 · 间距 12"; color: "#7d8492"; font.pixelSize: 10 }
+    Cards.CompactCard {
+        x: 820; y: 898; width: 300; height: 40
+        bridge: bridge; uiPalette: gallery.darkPalette
+        autoLayout: false; preferredBarWidth: 300; fontPixelSize: 16
+        coverGapPx: 12; titleGapPx: 12; buttonGapPx: 8
+    }
+    Text { x: 820; y: 950; text: "300×40 · 字号 16 / 间距 12"; color: "#7d8492"; font.pixelSize: 10 }
+
     Text {
         x: 40; y: 982
-        text: "实际尺寸：桌面卡片 360×180（最小 300×150）· 面板紧凑条 240×40；面板变窄时自动收起，元素不会画到控件外。"
+        text: "实际尺寸：桌面卡片 360×180（最小 300×150）· 面板紧凑条默认 240×40，可在设置里改宽度、字号和间距；面板变窄时自动收起，元素不会画到控件外。"
         color: "#5f6672"; font.pixelSize: 11
     }
 }

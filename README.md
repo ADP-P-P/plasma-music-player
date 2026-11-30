@@ -74,8 +74,17 @@ Right-click the applet and choose *Configure*. The dialog has two pages, so the 
 | Show previous/next | on / off | on |
 | Show progress line | on / off | on |
 | Show rounded background | on / off | on |
+| Widget width | 120–400 px | 240 px |
+| Font size | follow panel height / 10–24 px | follow panel height |
+| Auto layout | on / off | on |
+| Cover size | 16–40 px | 28 px |
+| Button size | 16–36 px | 27 px |
+| Padding | 2–12 px | 6 px |
+| Cover–title gap | 0–16 px | 7 px |
+| Title–controls gap | 0–16 px | 7 px |
+| Button gap | 0–12 px | 7 px |
 
-When the panel is too narrow, the track title and previous/next buttons hide automatically; at the narrowest the strip shows only the cover. The height follows the panel, so a short panel scales the whole strip down instead of spilling over the panel edge.
+With *Auto layout* on, the strip keeps following the panel height. Turn it off to use the pixel values above for the cover, buttons, padding and the three gaps. The font size has its own *Follow panel height* switch. Every size is still capped by the panel height, and when the panel is too narrow the track title and previous/next buttons hide automatically; at the narrowest the strip shows only the cover.
 
 ### Desktop
 
@@ -84,6 +93,11 @@ When the panel is too narrow, the track title and previous/next buttons hide aut
 | Design | cover wash / cover split | cover wash |
 | Show album | on / off | on |
 | Show volume | on / off | on |
+| Title font size | 12–20 px | 16 px |
+| Card width | 300–600 px | 360 px |
+| Card height | 150–360 px | 180 px |
+
+The title font size also adjusts the artist, album and time text. Card width and height set the default size; you can still resize the card by dragging.
 
 ## Translations
 

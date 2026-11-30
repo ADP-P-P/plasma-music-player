@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-music-player 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:17+0800\n"
+"POT-Creation-Date: 2026-11-30 23:30+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,41 +23,41 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:45
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:27
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:27
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:36
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:57
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:28
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:28
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:54
 msgid "Nothing playing"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:171
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:156
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:199
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:201
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:161
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:205
 msgid "Previous"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:204
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:174
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:217
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:234
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:179
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:223
 msgid "Next"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:28
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:29
 msgid "Player"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:185
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:190
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:190
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:196
 msgid "Shuffle"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:194
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:225
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:199
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:231
 msgid "Loop: on"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:194
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:225
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:199
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:231
 msgid "Loop: off"
 msgstr ""
 
@@ -65,76 +65,145 @@ msgstr ""
 msgid "Mute / unmute"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:28
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:39
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:29
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:57
 msgid "No player available"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:32
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:38
 msgid "Appearance"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:34
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:40
 msgid "Cover wash (A)"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:34
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:40
 msgid "Cover split (C)"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:40
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:34
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:46
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:56
 msgid "Display"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:41
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:47
 msgid "Album"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:48
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:54
 msgid "Volume control"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:35
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:61
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:92
+msgid "Text"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:66
+msgid "Title font size"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:78
+msgid "Card size"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:83
+msgid "Card width"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:94
+msgid "Card height"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:107
+msgid "The title font size also adjusts the artist, album and time text. Card size sets the default size; you can still resize the card by dragging."
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:61
 msgid "Album cover"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:42
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:67
 msgid "Track title"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:49
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:73
 msgid "Previous / next buttons"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:56
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:79
 msgid "Progress line"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:63
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:85
 msgid "Rounded background"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:71
-msgid "When the panel is too narrow, the track title and previous/next buttons hide automatically so nothing overlaps neighbouring widgets."
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:97
+msgid "Follow panel height"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:48
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:103
+msgid "Font size"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:116
+msgid "Layout"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:121
+msgid "Widget width"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:132
+msgid "Auto layout (follow panel height)"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:138
+msgid "Cover size"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:150
+msgid "Button size"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:162
+msgid "Padding"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:174
+msgid "Cover–title gap"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:186
+msgid "Title–controls gap"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:198
+msgid "Button gap"
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:212
+msgid "The strip never overlaps neighbouring widgets: narrow panels hide the title and previous/next buttons first, and every size is capped by the panel height."
+msgstr ""
+
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:66
 msgid "Switch to cover wash"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:48
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:66
 msgid "Switch to cover split"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:53
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:71
 msgid "Open player window"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:59
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:77
 msgid "Pause"
 msgstr ""
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:59
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:77
 msgid "Play"
 msgstr ""

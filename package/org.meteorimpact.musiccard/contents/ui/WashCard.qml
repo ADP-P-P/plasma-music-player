@@ -13,6 +13,7 @@ Item {
     property var uiPalette
     property bool showAlbum: true
     property bool showVolume: true
+    property int baseFontSize: 16
 
     readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
     readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
@@ -29,6 +30,11 @@ Item {
     readonly property string albumText: idle ? "" : bridge.album
     readonly property bool loopActive: !idle && bridge.loopStatus !== Mpris.LoopStatus.None
     readonly property bool shuffleActive: !idle && bridge.shuffleStatus === Mpris.ShuffleStatus.On
+
+    // 标题字号由设置页控制，其余文字按层级跟着变
+    readonly property int artistFontSize: Math.max(9, card.baseFontSize - 4)
+    readonly property int albumFontSize: Math.max(8, card.baseFontSize - 6)
+    readonly property int timeFontSize: Math.max(8, card.baseFontSize - 6)
 
     CoverArt { id: sampler; source: card.hasArt ? card.bridge.artUrl : "" }
     readonly property color tint: sampler.valid ? ColorUtils.washTint(sampler.dominantColor, dark)
@@ -120,7 +126,7 @@ Item {
                     Layout.fillWidth: true
                     text: card.titleText
                     color: card.idle ? card.dimColor : card.textColor
-                    font.pixelSize: 16
+                    font.pixelSize: card.baseFontSize
                     font.weight: Font.DemiBold
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -129,7 +135,7 @@ Item {
                     Layout.fillWidth: true
                     text: card.artistText
                     color: card.dimColor
-                    font.pixelSize: 12
+                    font.pixelSize: card.artistFontSize
                     maximumLineCount: 1
                     elide: Text.ElideRight
                 }
@@ -138,7 +144,7 @@ Item {
                     visible: card.showAlbum && card.albumText.length > 0 && card.albumText !== card.titleText
                     text: card.albumText
                     color: card.faintColor
-                    font.pixelSize: 10
+                    font.pixelSize: card.albumFontSize
                     maximumLineCount: 1
                     elide: Text.ElideRight
                 }
@@ -150,13 +156,13 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: 9
-            Layout.preferredHeight: 14
+            Layout.preferredHeight: Math.max(14, card.timeFontSize + 4)
             spacing: 9
 
             Text {
                 text: Format.time(card.bridge ? card.bridge.positionSec : 0)
                 color: card.faintColor
-                font.pixelSize: 10
+                font.pixelSize: card.timeFontSize
                 Layout.alignment: Qt.AlignVCenter
             }
             SeekBar {
@@ -172,7 +178,7 @@ Item {
             Text {
                 text: Format.time(card.bridge ? card.bridge.lengthSec : 0)
                 color: card.faintColor
-                font.pixelSize: 10
+                font.pixelSize: card.timeFontSize
                 Layout.alignment: Qt.AlignVCenter
             }
         }

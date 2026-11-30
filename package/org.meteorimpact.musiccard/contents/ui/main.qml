@@ -31,6 +31,24 @@ PlasmoidItem {
     readonly property bool panelShowProgress: Plasmoid.configuration.panelShowProgress !== false
     readonly property bool panelShowBackground: Plasmoid.configuration.panelShowBackground !== false
 
+    // 顶栏紧凑条的尺寸设置。autoLayout 打开时保持原来的高度自适应；
+    // 关闭后使用下面的像素值，具体在设置页里调。
+    readonly property bool panelAutoLayout: Plasmoid.configuration.panelAutoLayout !== false
+    readonly property int panelWidth: root.clampInt(Plasmoid.configuration.panelWidth, 240, 120, 400)
+    readonly property bool panelFontAuto: Plasmoid.configuration.panelFontAuto !== false
+    readonly property int panelFontSize: root.clampInt(Plasmoid.configuration.panelFontSize, 13, 10, 24)
+    readonly property int panelCoverSize: root.clampInt(Plasmoid.configuration.panelCoverSize, 28, 16, 40)
+    readonly property int panelButtonSize: root.clampInt(Plasmoid.configuration.panelButtonSize, 27, 16, 36)
+    readonly property int panelPadding: root.clampInt(Plasmoid.configuration.panelPadding, 6, 2, 12)
+    readonly property int panelCoverGap: root.clampInt(Plasmoid.configuration.panelCoverGap, 7, 0, 16)
+    readonly property int panelTitleGap: root.clampInt(Plasmoid.configuration.panelTitleGap, 7, 0, 16)
+    readonly property int panelButtonGap: root.clampInt(Plasmoid.configuration.panelButtonGap, 7, 0, 12)
+
+    // 桌面卡片独立设置：字号和默认尺寸，和顶栏互不影响
+    readonly property int desktopFontSize: root.clampInt(Plasmoid.configuration.desktopFontSize, 16, 12, 20)
+    readonly property int desktopWidth: root.clampInt(Plasmoid.configuration.desktopWidth, 360, 300, 600)
+    readonly property int desktopHeight: root.clampInt(Plasmoid.configuration.desktopHeight, 180, 150, 360)
+
     PlayerBridge { id: playerBridge }
 
     toolTipMainText: playerBridge.hasPlayer ? playerBridge.track : i18n("Nothing playing")
@@ -67,6 +85,14 @@ PlasmoidItem {
         Plasmoid.configuration.style = (root.style === "split") ? "wash" : "split";
     }
 
+    // 旧配置里可能没有新键，统一兜底并夹到设置页允许的范围
+    function clampInt(value, fallback, min, max) {
+        const n = Number(value);
+        if (!isFinite(n))
+            return fallback;
+        return Math.max(min, Math.min(max, Math.round(n)));
+    }
+
     compactRepresentation: CompactCard {
         bridge: playerBridge
         uiPalette: root.uiPalette
@@ -75,14 +101,25 @@ PlasmoidItem {
         showPrevNext: root.panelShowPrevNext
         showProgress: root.panelShowProgress
         showBackground: root.panelShowBackground
+        autoLayout: root.panelAutoLayout
+        preferredBarWidth: root.panelWidth
+        fontPixelSize: root.panelFontAuto ? 0 : root.panelFontSize
+        coverPixelSize: root.panelCoverSize
+        buttonPixelSize: root.panelButtonSize
+        edgePadding: root.panelPadding
+        coverGapPx: root.panelCoverGap
+        titleGapPx: root.panelTitleGap
+        buttonGapPx: root.panelButtonGap
     }
 
     fullRepresentation: Item {
         id: full
-        implicitWidth: 360
-        implicitHeight: 180
+        implicitWidth: root.desktopWidth
+        implicitHeight: root.desktopHeight
         Layout.minimumWidth: 300
         Layout.minimumHeight: 150
+        Layout.preferredWidth: root.desktopWidth
+        Layout.preferredHeight: root.desktopHeight
 
         Loader {
             anchors.fill: parent
@@ -95,6 +132,7 @@ PlasmoidItem {
                 uiPalette: root.uiPalette
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
+                baseFontSize: root.desktopFontSize
             }
         }
         Component {
@@ -104,6 +142,7 @@ PlasmoidItem {
                 uiPalette: root.uiPalette
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
+                baseFontSize: root.desktopFontSize
             }
         }
 

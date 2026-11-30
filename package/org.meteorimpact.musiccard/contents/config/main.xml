@@ -30,5 +30,46 @@
     <entry name="panelShowBackground" type="Bool">
       <default>true</default>
     </entry>
+    <!-- 顶栏尺寸：宽度、字号、封面/按钮尺寸、内边距与三种间距 -->
+    <entry name="panelWidth" type="Int">
+      <default>240</default>
+    </entry>
+    <entry name="panelAutoLayout" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelFontAuto" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="panelFontSize" type="Int">
+      <default>13</default>
+    </entry>
+    <entry name="panelCoverSize" type="Int">
+      <default>28</default>
+    </entry>
+    <entry name="panelButtonSize" type="Int">
+      <default>27</default>
+    </entry>
+    <entry name="panelPadding" type="Int">
+      <default>6</default>
+    </entry>
+    <entry name="panelCoverGap" type="Int">
+      <default>7</default>
+    </entry>
+    <entry name="panelTitleGap" type="Int">
+      <default>7</default>
+    </entry>
+    <entry name="panelButtonGap" type="Int">
+      <default>7</default>
+    </entry>
+    <!-- 桌面卡片：独立的字号与默认尺寸 -->
+    <entry name="desktopFontSize" type="Int">
+      <default>16</default>
+    </entry>
+    <entry name="desktopWidth" type="Int">
+      <default>360</default>
+    </entry>
+    <entry name="desktopHeight" type="Int">
+      <default>180</default>
+    </entry>
   </group>
 </kcfg>

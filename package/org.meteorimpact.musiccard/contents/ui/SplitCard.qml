@@ -13,6 +13,7 @@ Item {
     property var uiPalette
     property bool showAlbum: true
     property bool showVolume: true
+    property int baseFontSize: 16
 
     readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
     readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
@@ -28,6 +29,10 @@ Item {
     readonly property string artistText: idle ? i18n("Player") : bridge.artist
     readonly property bool loopActive: !idle && bridge.loopStatus !== Mpris.LoopStatus.None
     readonly property bool shuffleActive: !idle && bridge.shuffleStatus === Mpris.ShuffleStatus.On
+
+    // 标题字号由设置页控制，歌手名和时间跟着标题走
+    readonly property int artistFontSize: Math.max(9, card.baseFontSize - 6)
+    readonly property int timeFontSize: Math.max(8, card.baseFontSize - 6)
 
     CoverArt { id: sampler; source: card.hasArt ? card.bridge.artUrl : "" }
     readonly property color accent: sampler.valid ? ColorUtils.accentFrom(sampler.dominantColor, dark)
@@ -92,7 +97,7 @@ Item {
             Layout.fillWidth: true
             text: card.artistText
             color: card.faintColor
-            font.pixelSize: 10
+            font.pixelSize: card.artistFontSize
             font.letterSpacing: 1.1
             maximumLineCount: 1
             elide: Text.ElideRight
@@ -102,7 +107,7 @@ Item {
             Layout.topMargin: 5
             text: card.titleText
             color: card.idle ? card.dimColor : card.textColor
-            font.pixelSize: 16
+            font.pixelSize: card.baseFontSize
             font.weight: Font.DemiBold
             lineHeight: 1.22
             lineHeightMode: Text.ProportionalHeight
@@ -131,13 +136,13 @@ Item {
             Text {
                 text: Format.time(card.bridge ? card.bridge.positionSec : 0)
                 color: card.faintColor
-                font.pixelSize: 10
+                font.pixelSize: card.timeFontSize
             }
             Item { Layout.fillWidth: true }
             Text {
                 text: Format.time(card.bridge ? card.bridge.lengthSec : 0)
                 color: card.faintColor
-                font.pixelSize: 10
+                font.pixelSize: card.timeFontSize
             }
         }
 
