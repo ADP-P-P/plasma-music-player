@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顶栏点击展开大卡片 · 交互原型</title>
+<link rel="stylesheet" href="expand.css">
+</head>
+<body class="page">
+<div class="wall" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.6 5.2v13.6L19 12z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7.5" y="5" width="3.4" height="14" rx="1.3" fill="currentColor"/><rect x="13.1" y="5" width="3.4" height="14" rx="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 5.6v12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19 6v12L9.4 12z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M17 5.6v12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M5 6v12L14.6 12z" fill="currentColor"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2.6c3.8 0 4.2-10 8-10H20"/><path d="M16.6 3.7 20 7l-3.4 3.3"/><path d="M3 7h2.6c1.3 0 2.2.7 3 1.8"/><path d="M20 17h-6.4c-1.3 0-2.2-.7-3-1.8"/><path d="M16.6 13.7 20 17l-3.4 3.3"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a5 5 0 0 1 5-5h9"/><path d="M15 4l3.5 3L15 10"/><path d="M20 12a5 5 0 0 1-5 5H6"/><path d="M9 20l-3.5-3L9 14"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 6v12l-4.9-3.6H4z" fill="currentColor"/><path d="M15 9.3a3.9 3.9 0 0 1 0 5.4M17.5 6.9a7.2 7.2 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.6l9-1.8v11"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="15.6" cy="15.8" r="2.4"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.6 2H4.9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 6.5h6l2 2h9v9.5h-17z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5-3.3-8.2S9.8 6.1 12 3.8z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 9.2a13 13 0 0 1 17 0M6.6 12.4a8.5 8.5 0 0 1 10.8 0M9.7 15.6a4 4 0 0 1 4.6 0"/><circle cx="12" cy="18.7" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 10.5v3" stroke-linecap="round"/><rect x="5" y="10" width="9" height="4" rx="0.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16.5V20"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="hdr">
+    <div class="eyebrow">Music Card · Interaction prototype</div>
+    <h1>点击顶栏控件，展开大卡片<span class="sub">Expand on click</span></h1>
+    <p class="lead">顶栏紧凑条保持现状；单击封面、歌名或空白处，在控件下方展开一张更大的卡片。大卡片有自己的一套设置——外观、专辑、音量、字号、尺寸——与顶栏紧凑条和桌面卡片互不影响。</p>
+    <div class="chips">
+      <span class="chip"><i class="dot"></i>单击展开 · 点击外部 / Esc 收起</span>
+      <span class="chip">默认 420 × 240</span>
+      <span class="chip">封面晕染 / 封面切块</span>
+      <span class="chip">深浅主题自适应</span>
+      <span class="chip">设置：新增「展开卡片」页</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="demo-title">
+      <div class="section-head">
+        <h2 id="demo-title"><span class="num">01</span>交互演示</h2>
+        <div class="toolbar" role="group" aria-label="演示选项">
+          <div class="seg" id="themeSeg" role="group" aria-label="主题">
+            <button type="button" data-value="dark" class="is-on" aria-pressed="true">深色</button>
+            <button type="button" data-value="light" aria-pressed="false">浅色</button>
+          </div>
+          <div class="seg" id="appearanceSeg" role="group" aria-label="大卡片外观">
+            <button type="button" data-value="wash" class="is-on" aria-pressed="true">封面晕染</button>
+            <button type="button" data-value="split" aria-pressed="false">封面切块</button>
+          </div>
+          <div class="seg" id="stateSeg" role="group" aria-label="播放器状态">
+            <button type="button" data-value="playing" class="is-on" aria-pressed="true">正在播放</button>
+            <button type="button" data-value="idle" aria-pressed="false">无播放器</button>
+          </div>
+          <button type="button" class="tool-btn" id="replayBtn"><svg class="i"><use href="#i-expand"/></svg>重播展开动画</button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" data-appearance="wash">
+        <div class="stage-wall" aria-hidden="true"></div>
+
+        <div class="panel-mock" aria-label="模拟 Plasma 顶栏">
+          <div class="panel-left">
+            <button type="button" class="panel-icon" aria-label="应用程序菜单"><svg class="i"><use href="#i-apps"/></svg></button>
+            <div class="panel-tasks">
+              <span class="task is-current"><svg class="i"><use href="#i-folder"/></svg>文件</span>
+              <span class="task"><svg class="i"><use href="#i-globe"/></svg>浏览器</span>
+            </div>
+          </div>
+          <div class="panel-right">
+            <div class="mini-wrap" id="miniWrap">
+              <div class="mini" id="mini" role="button" tabindex="0" aria-label="音乐卡片：点击展开大卡片" aria-expanded="true" aria-controls="popup">
+                <div class="mini-cover-wrap">
+                  <img class="mini-cover" data-cover src="assets/cover.jpg" alt="">
+                  <span class="mini-ph"><svg class="i"><use href="#i-note"/></svg></span>
+                </div>
+                <div class="mini-meta"><div class="mini-title" data-title>More One Night</div></div>
+                <button type="button" class="mini-btn" data-action="prev" aria-label="上一首"><svg class="i"><use href="#i-prev"/></svg></button>
+                <button type="button" class="mini-play" data-action="play" data-play-btn aria-label="暂停"><svg class="i"><use href="#i-pause" data-play-icon/></svg></button>
+                <button type="button" class="mini-btn" data-action="next" aria-label="下一首"><svg class="i"><use href="#i-next"/></svg></button>
+                <div class="mini-progress" aria-hidden="true"><i id="miniProgressFill"></i></div>
+              </div>
+              <div class="mini-tip" id="miniTip">点击展开大卡片</div>
+            </div>
+            <div class="tray" aria-hidden="true">
+              <span class="tray-icon"><svg class="i"><use href="#i-wifi"/></svg></span>
+              <span class="tray-icon"><svg class="i"><use href="#i-volume"/></svg></span>
+              <span class="tray-icon"><svg class="i"><use href="#i-battery"/></svg></span>
+            </div>
+            <div class="clock"><b>11:24</b><span>12月5日 周六</span></div>
+          </div>
+        </div>
+
+        <div class="popup-layer">
+          <div class="popup" id="popup" role="dialog" aria-label="音乐大卡片" aria-hidden="true" tabindex="-1">
+
+            <div class="bigcard bigcard--wash" id="cardWash">
+              <div class="wash-bg" aria-hidden="true"></div>
+              <div class="wash-tint" aria-hidden="true"></div>
+              <div class="wash-scrim" aria-hidden="true"></div>
+              <div class="wash-edge" aria-hidden="true"></div>
+              <div class="bigcard-inner">
+                <div class="big-top">
+                  <div class="big-cover-wrap" data-cover-click>
+                    <img class="big-cover" data-cover src="assets/cover.jpg" alt="">
+                    <span class="big-cover-ph"><svg class="i"><use href="#i-note"/></svg></span>
+                  </div>
+                  <div class="big-meta">
+                    <div class="big-kicker"><i class="pulse-dot"></i><span data-player>Open Orpheus</span><span class="kicker-sep">·</span><span class="play-label" data-play-label>正在播放</span></div>
+                    <div class="big-title" data-title>More One Night</div>
+                    <div class="big-artist" data-artist>久保ユリカ</div>
+                    <div class="big-album" data-album>TVアニメ「少女終末旅行」エンディングテーマ</div>
+                  </div>
+                </div>
+                <div class="big-spacer"></div>
+                <div class="big-progress">
+                  <span class="time" data-position>01:24</span>
+                  <div class="seek" data-seek role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" tabindex="0"><span class="seek-track"></span><span class="seek-fill" data-seek-fill></span><span class="seek-knob" data-seek-knob></span></div>
+                  <span class="time" data-length>03:38</span>
+                </div>
+                <div class="big-controls">
+                  <button type="button" class="ctrl" data-action="shuffle" aria-label="随机播放"><svg class="i"><use href="#i-shuffle"/></svg></button>
+                  <button type="button" class="ctrl" data-action="prev" aria-label="上一首"><svg class="i"><use href="#i-prev"/></svg></button>
+                  <button type="button" class="big-play" data-action="play" data-play-btn aria-label="暂停"><svg class="i"><use href="#i-pause" data-play-icon/></svg></button>
+                  <button type="button" class="ctrl" data-action="next" aria-label="下一首"><svg class="i"><use href="#i-next"/></svg></button>
+                  <button type="button" class="ctrl" data-action="loop" aria-label="循环：列表"><svg class="i"><use href="#i-loop"/></svg><span class="loop-one" data-loop-badge hidden>1</span></button>
+                  <span class="grow"></span>
+                  <div class="vol">
+                    <button type="button" class="ctrl vol-btn" data-action="mute" aria-label="静音"><svg class="i"><use href="#i-volume"/></svg></button>
+                    <div class="vol-track" data-volume role="slider" aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" tabindex="0"><span class="vol-fill" data-vol-fill></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bigcard bigcard--split" id="cardSplit">
+              <div class="split-cover" data-cover-click>
+                <img data-cover src="assets/cover.jpg" alt="">
+                <span class="big-cover-ph"><svg class="i"><use href="#i-note"/></svg></span>
+              </div>
+              <div class="split-right">
+                <div class="split-glow" aria-hidden="true"></div>
+                <div class="big-kicker"><i class="pulse-dot"></i><span data-player>Open Orpheus</span><span class="kicker-sep">·</span><span class="play-label" data-play-label>正在播放</span></div>
+                <div class="big-title" data-title>More One Night</div>
+                <div class="big-artist" data-artist>久保ユリカ</div>
+                <div class="big-album" data-album>TVアニメ「少女終末旅行」エンディングテーマ</div>
+                <div class="split-grow"></div>
+                <div class="split-progress">
+                  <div class="seek" data-seek role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" tabindex="0"><span class="seek-track"></span><span class="seek-fill" data-seek-fill></span><span class="seek-knob" data-seek-knob></span></div>
+                  <div class="split-times"><span class="time" data-position>01:24</span><span class="time" data-length>03:38</span></div>
+                </div>
+                <div class="split-controls">
+                  <button type="button" class="ctrl" data-action="prev" aria-label="上一首"><svg class="i"><use href="#i-prev"/></svg></button>
+                  <button type="button" class="big-play" data-action="play" data-play-btn aria-label="暂停"><svg class="i"><use href="#i-pause" data-play-icon/></svg></button>
+                  <button type="button" class="ctrl" data-action="next" aria-label="下一首"><svg class="i"><use href="#i-next"/></svg></button>
+                  <span class="grow"></span>
+                  <button type="button" class="ctrl" data-action="shuffle" aria-label="随机播放"><svg class="i"><use href="#i-shuffle"/></svg></button>
+                  <button type="button" class="ctrl" data-action="loop" aria-label="循环：列表"><svg class="i"><use href="#i-loop"/></svg><span class="loop-one" data-loop-badge hidden>1</span></button>
+                  <div class="vol">
+                    <button type="button" class="ctrl vol-btn" data-action="mute" aria-label="静音"><svg class="i"><use href="#i-volume"/></svg></button>
+                    <div class="vol-track" data-volume role="slider" aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" tabindex="0"><span class="vol-fill" data-vol-fill></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="stage-toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="stage-hint"><span class="hint-closed">点击右上角的音乐控件展开大卡片</span><span class="hint-open"><kbd>Esc</kbd> 或点击空白处收起</span></div>
+      </div>
+
+      <div class="stage-foot">
+        <span>顶栏紧凑条 <b>240 × 40</b></span>
+        <span>大卡片 <b id="sizeReadout">420 × 240</b></span>
+        <span>点击封面 / 歌名 / 空白展开；播放键只控制播放</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="settings-title">
+      <div class="workbench">
+        <div class="settings-window" id="settings" aria-label="音乐卡片设置（原型）">
+          <div class="win-bar">
+            <div class="win-title"><span class="win-app-icon"><svg class="i"><use href="#i-note"/></svg></span><b>音乐卡片</b><span class="win-sub">设置</span></div>
+            <button type="button" class="win-close" id="winClose" aria-label="关闭设置">×</button>
+          </div>
+          <div class="win-body">
+            <nav class="win-nav" aria-label="设置页">
+              <button type="button" class="nav-item" data-page="panel"><svg class="i"><use href="#i-panel"/></svg><span>顶栏</span></button>
+              <button type="button" class="nav-item is-active" data-page="expanded"><svg class="i"><use href="#i-expand"/></svg><span>展开卡片</span><em class="badge">新</em></button>
+              <button type="button" class="nav-item" data-page="desktop"><svg class="i"><use href="#i-desktop"/></svg><span>桌面</span></button>
+            </nav>
+            <div class="win-pages">
+              <section class="win-page" data-page="panel" hidden>
+                <h3>顶栏紧凑条</h3>
+                <p class="page-help">点击展开只是在紧凑条上新增一个手势，现有布局和按钮不变。</p>
+                <label class="switch-row"><span><b>单击展开大卡片</b><small>点击封面、歌名或空白处</small></span><input type="checkbox" class="switch" id="clickOpens" checked></label>
+                <div class="form-row"><span class="form-label">显示</span><div class="checks">
+                  <label class="check"><input type="checkbox" id="panelCover" checked><span>封面</span></label>
+                  <label class="check"><input type="checkbox" id="panelTitle" checked><span>歌名</span></label>
+                  <label class="check"><input type="checkbox" id="panelPrevNext" checked><span>上一首 / 下一首</span></label>
+                  <label class="check"><input type="checkbox" id="panelProgress" checked><span>进度线</span></label>
+                  <label class="check"><input type="checkbox" id="panelBg" checked><span>圆角底板</span></label>
+                </div></div>
+                <div class="form-row"><span class="form-label">控件宽度</span><span class="value-static">240 px</span></div>
+                <div class="info-note">顶栏字号、尺寸和间距仍由这一页原来的设置控制；本页只新增「单击展开」这个开关。</div>
+              </section>
+
+              <section class="win-page" data-page="expanded">
+                <h3>展开卡片</h3>
+                <p class="page-help">只影响从顶栏点击展开的大卡片。</p>
+                <div class="form-row"><label class="form-label" for="styleSelect">外观</label><div class="select-wrap"><select id="styleSelect"><option value="wash">封面晕染（A）</option><option value="split">封面切块（C）</option></select></div></div>
+                <div class="form-row"><span class="form-label">显示</span><div class="checks">
+                  <label class="check"><input type="checkbox" id="expandedAlbum" checked><span>专辑名</span></label>
+                  <label class="check"><input type="checkbox" id="expandedVolume" checked><span>音量</span></label>
+                </div></div>
+                <div class="group-label">文字</div>
+                <div class="form-row range"><label class="form-label" for="fontSize">标题字号</label><input type="range" id="fontSize" min="16" max="22" step="1" value="20"><output id="fontVal">20 px</output></div>
+                <div class="group-label">卡片尺寸</div>
+                <div class="form-row range"><label class="form-label" for="cardWidth">宽度</label><input type="range" id="cardWidth" min="360" max="520" step="10" value="420"><output id="widthVal">420 px</output></div>
+                <div class="form-row range"><label class="form-label" for="cardHeight">高度</label><input type="range" id="cardHeight" min="220" max="340" step="10" value="240"><output id="heightVal">240 px</output></div>
+                <div class="info-note">在演示里拖动滑块，顶栏下方的大卡片会立即跟着变；这些值只保存在「展开卡片」这一页。</div>
+              </section>
+
+              <section class="win-page" data-page="desktop" hidden>
+                <h3>桌面卡片</h3>
+                <p class="page-help">桌面上的完整卡片继续使用自己的设置，与大卡片互不影响。</p>
+                <div class="readout"><span>外观</span><b>封面晕染（A）</b></div>
+                <div class="readout"><span>显示</span><b>专辑名 · 音量</b></div>
+                <div class="readout"><span>标题字号</span><b>16 px</b></div>
+                <div class="readout"><span>卡片尺寸</span><b>360 × 180</b></div>
+                <div class="info-note">本原型不修改这一页。如果希望大卡片跟随桌面外观，可以在正式实现里加一个「跟随桌面」选项。</div>
+              </section>
+            </div>
+          </div>
+          <div class="win-foot">展开卡片设置独立保存，不会覆盖顶栏与桌面设置。</div>
+        </div>
+
+        <aside class="side-panel" aria-labelledby="settings-title">
+          <h2 id="settings-title"><span class="num">02</span>行为与结构</h2>
+          <ol class="rules">
+            <li><b>单击展开</b><span>封面、歌名或空白处都可以。<em>播放、上一首、下一首按钮只执行对应操作，不会展开。</em></span></li>
+            <li><b>点击外部或 Esc 收起</b><span>再次点击紧凑条也可以收起；收起后焦点回到紧凑条。</span></li>
+            <li><b>从控件右上角展开</b><span>180–200 ms 的淡入、6 px 上移和 0.97 缩放；Plasma 会自动翻转，避免贴到屏幕边缘。</span></li>
+            <li><b>大卡片独立设置</b><span>外观、专辑、音量、标题字号和宽高只作用于展开卡片；顶栏与桌面设置保持原样。</span></li>
+            <li><b>内容与桌面卡片一致</b><span>封面、标题、歌手、专辑、进度、播放控制、随机 / 循环、音量；大卡片额外显示播放器名。</span></li>
+            <li><b>空闲状态仍可展开</b><span>显示占位与禁用控件，不会因为播放器退出而突然收起，也不会跳到别的窗口。</span></li>
+          </ol>
+          <div class="spec-strip">
+            <div><b>420 × 240</b><span>默认大卡片</span></div>
+            <div><b>20 px</b><span>标题字号</span></div>
+            <div><b>96 px</b><span>封面</span></div>
+            <div><b>180 ms</b><span>展开时长</span></div>
+          </div>
+          <div class="keyboard"><kbd>Esc</kbd> 收起 <kbd>Space</kbd> 播放 / 暂停 <kbd>←</kbd><kbd>→</kbd> 前后 5 秒</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mapping-title">
+      <h2 id="mapping-title"><span class="num">03</span>落到 QML 的映射</h2>
+      <div class="table-wrap">
+        <table class="qml-table">
+          <thead><tr><th>原型里的行为</th><th>正式部件的落点</th></tr></thead>
+          <tbody>
+            <tr><td>顶栏单击封面 / 歌名 / 空白</td><td><code>CompactCard</code> 里加透明的 <code>TapHandler</code> 或 <code>MouseArea</code>，避开按钮；触发 <code>Plasmoid.expanded = !Plasmoid.expanded</code></td></tr>
+            <tr><td>弹窗内容</td><td>面板模式下 <code>fullRepresentation</code> 加载新的 <code>ExpandedCard.qml</code>；桌面模式继续用 <code>WashCard</code> / <code>SplitCard</code></td></tr>
+            <tr><td>大卡片独立外观</td><td>新增 <code>expandedStyle</code>、<code>expandedShowAlbum</code>、<code>expandedShowVolume</code>、<code>expandedFontSize</code>、<code>expandedWidth</code>、<code>expandedHeight</code></td></tr>
+            <tr><td>设置页</td><td>新增 <code>configExpanded.qml</code>，在 <code>config.qml</code> 注册第三页「展开卡片」；不合并进顶栏或桌面页</td></tr>
+            <tr><td>点击外部 / Esc 收起</td><td>交给 Plasma 弹窗自身处理；<code>Plasmoid.expanded</code> 同步状态</td></tr>
+            <tr><td>展开动效</td><td>Plasma 负责弹窗动画；卡片内容可在 <code>onExpandedChanged</code> 时做透明度与位移过渡</td></tr>
+            <tr><td>尺寸与取值</td><td>默认 420×240；宽度 360–520、高度 220–340、字号 16–22；全部夹到设置页允许范围内</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="questions-title">
+      <h2 id="questions-title"><span class="num">04</span>需要你拍板</h2>
+      <div class="questions">
+        <div class="q"><b><span>01</span>默认尺寸</b><p>420 × 240、标题 20 px 作为默认，还是更宽松的 420 × 260？</p><div class="choice"><span>当前：420 × 240</span><span>可调 360–520 × 220–340</span></div></div>
+        <div class="q"><b><span>02</span>点击区域</b><p>只在封面、歌名和空白处展开，播放 / 上一首 / 下一首保持独立操作，是否接受？</p><div class="choice"><span>推荐：非按钮区域</span><span>或整条单击</span></div></div>
+        <div class="q"><b><span>03</span>额外信息</b><p>大卡片顶部显示播放器名和「正在播放 / 已暂停」，这个信息量合适吗？</p><div class="choice"><span>播放器名</span><span>专辑名</span><span>音量</span></div></div>
+        <div class="q"><b><span>04</span>弹窗外圈</b><p>正式实现沿用 Plasma 弹窗底板（原型用 8 px 外圈示意），还是自绘一圈更厚的卡片边框？</p><div class="choice"><span>Plasma 底板</span><span>自绘外圈</span></div></div>
+        <div class="q"><b><span>05</span>外观关系</b><p>大卡片独立选 A / C（当前），还是默认跟随桌面，只提供覆盖选项？</p><div class="choice"><span>当前：独立</span><span>跟随桌面</span></div></div>
+        <div class="q"><b><span>06</span>打开方式</b><p>单击即开，还是保留「双击展开、单击打开播放器」的桌面习惯？</p><div class="choice"><span>当前：单击</span><span>双击</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>prototype/expand.html · 2026-12-05 · 仅 HTML 原型，暂未改动 QML</span>
+    <span>字体：MiSans · 等宽：Maple Mono</span>
+  </footer>
+</div>
+
+<script src="expand.js"></script>
+</body>
+</html>

@@ -124,6 +124,8 @@ python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
 
 The gallery imports the components through `dev/gallery/contents/ui/cards`, a symlink to `package/org.meteorimpact.musiccard/contents/ui`, so it previews the same files that get installed. The previewer also loads the packaged catalogs for your system language.
 
+The click-to-expand interaction is prototyped in `prototype/expand.html`. Open it in a browser, click the panel strip, and use the toolbar to switch theme, design and player state; the settings panel on the page edits the expanded card independently.
+
 To debug one applet inside a running Plasma session:
 
 ```bash
@@ -159,7 +161,7 @@ dev/
   extract-strings.py                  rebuild the template from i18n-family calls
   check-translations.sh               check for missing, untranslated or fuzzy entries
   update-translations.sh              extract, merge, check and rebuild
-prototype/                            HTML mock-ups of the three directions
+prototype/                            HTML mock-ups of the three directions and the panel expand interaction
   assets/                             sample covers used by the mock-ups
 screenshots/                          images used in this README
 ```

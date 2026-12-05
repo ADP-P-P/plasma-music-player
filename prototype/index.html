@@ -28,6 +28,20 @@ td:first-child{color:#dfe3ea;font-weight:550;white-space:nowrap}
 .next{margin-top:36px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
   font-size:12.5px;line-height:1.8;color:#9aa1ad;max-width:900px}
 .next b{color:#d8dce4}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:26px;align-items:center;
+  background:linear-gradient(120deg,rgba(61,174,233,.10),rgba(255,255,255,.035) 38%,rgba(223,10,120,.07));
+  border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px 24px;margin:0 0 30px}
+.feature .kicker{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#7fa9c9;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.feature .kicker em{font-style:normal;font-size:9px;padding:2px 5px;border-radius:4px;background:#3d8fbd;color:#07141c;font-weight:700;letter-spacing:.5px}
+.feature h2{margin:8px 0 0;font-size:20px;font-weight:600;line-height:1.35}
+.feature p{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#98a0ad;max-width:620px}
+.feature a.open{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#8ab4f8;font-size:12.5px;text-decoration:none}
+.feature a.open:hover{color:#aecbfa}
+.feature .meta{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;line-height:1.7;color:#7f8795}
+.feature .meta b{color:#b8bec9;font-weight:550}
+.feature-shot{display:block;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 34px -22px #000}
+.feature-shot img{width:100%;display:block}
+@media(max-width:860px){.feature{grid-template-columns:1fr}.feature-shot{order:-1}}
 </style></head><body>
 <h1>Plasma 音乐部件 <small>PROTOTYPE · 2026-11-22</small></h1>
 <p class="lead">三版都按你的选择做：<b>桌面卡片 + 面板紧凑双模式</b>、<b>封面取色</b>、<b>控件常驻</b>、通用 MPRIS。截图里的歌和封面是此刻 Open Orpheus 正在播放的真实数据。</p>
@@ -39,6 +53,16 @@ td:first-child{color:#dfe3ea;font-weight:550;white-space:nowrap}
   <span class="chip">进度条（点按 + 拖动）</span>
   <span class="chip">音量</span>
   <span class="chip">循环 / 随机</span>
+</div>
+<div class="feature">
+  <div>
+    <div class="kicker"><em>新增</em>Interaction prototype · 2026-12-05</div>
+    <h2>点击顶栏控件，展开独立设置的大卡片</h2>
+    <p>紧凑条保持原样：单击封面、歌名或空白处，从控件右上角展开大卡片；点击外部或 Esc 收起。大卡片有自己的一页设置——外观、专辑、音量、字号和尺寸，不覆盖顶栏与桌面设置。</p>
+    <a class="open" href="expand.html">打开交互原型 →</a>
+    <div class="meta"><b>演示内容</b>：深 / 浅主题 · 封面晕染 / 封面切块 · 空闲态 · 可拖动进度与音量 · 实时改尺寸</div>
+  </div>
+  <a class="feature-shot" href="expand.html"><img src="shots/expand.png" alt="顶栏点击展开大卡片原型"></a>
 </div>
 <div class="grid">
   <div class="v">
