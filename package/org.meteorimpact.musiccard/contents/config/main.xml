@@ -30,6 +30,10 @@
     <entry name="panelShowBackground" type="Bool">
       <default>true</default>
     </entry>
+    <!-- 点击紧凑条（非按钮区域）是否展开大卡片 -->
+    <entry name="panelClickOpens" type="Bool">
+      <default>true</default>
+    </entry>
     <!-- 顶栏尺寸：宽度、字号、封面/按钮尺寸、内边距与三种间距 -->
     <entry name="panelWidth" type="Int">
       <default>240</default>
@@ -70,6 +74,25 @@
     </entry>
     <entry name="desktopHeight" type="Int">
       <default>180</default>
+    </entry>
+    <!-- 顶栏展开的大卡片：独立的 appearance、显示项、字号和尺寸 -->
+    <entry name="expandedStyle" type="String">
+      <default>wash</default>
+    </entry>
+    <entry name="expandedShowAlbum" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="expandedShowVolume" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="expandedFontSize" type="Int">
+      <default>20</default>
+    </entry>
+    <entry name="expandedWidth" type="Int">
+      <default>420</default>
+    </entry>
+    <entry name="expandedHeight" type="Int">
+      <default>240</default>
     </entry>
   </group>
 </kcfg>

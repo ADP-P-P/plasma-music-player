@@ -1,6 +1,6 @@
 # 音乐卡片
 
-音乐卡片是一个 KDE Plasma 6 音乐部件，显示桌面正在播放的内容。只要播放器支持 MPRIS 就能用，Open Orpheus、Elisa、Chromium、Spotify、VLC 都不用额外配置。两种外观，右键菜单直接切换。颜色跟随 Plasma 主题，强调色从专辑封面里取。界面跟随系统语言，目前带英文和简体中文翻译。
+音乐卡片是一个 KDE Plasma 6 音乐部件，显示桌面正在播放的内容。只要播放器支持 MPRIS 就能用，Open Orpheus、Elisa、Chromium、Spotify、VLC 都不用额外配置。两种外观，右键菜单直接切换；放进面板后，单击紧凑条还能在下方展开一张单独设置的大卡片。颜色跟随 Plasma 主题，强调色从专辑封面里取。界面跟随系统语言，目前带英文和简体中文翻译。
 
 [English](README.md) | 简体中文
 
@@ -23,6 +23,12 @@
 播放/暂停、上一首、下一首、音量（点喇叭静音，拖滑杆调大小）、循环（关、列表、单曲）、随机。进度条可以点也可以拖，拖动时只在本地预览位置，松手才真正 seek。
 
 单击封面会唤起播放器自己的窗口，双击卡片空白处切换播放，在卡片上滚动滚轮调音量并显示 Plasma 的 OSD。右键菜单里能切换外观、打开播放器、播放或暂停。
+
+## 顶栏展开大卡片
+
+放进面板后，单击紧凑条的封面、歌名或空白处，会在控件下方展开一张大卡片；播放和上一首/下一首仍然只执行各自按钮的动作。点击外部、按 Esc，或者再点一次紧凑条都能收起。大卡片在设置里单独占一页，可以和桌面卡片使用不同外观。卡片显示封面、标题、歌手、专辑、进度、播放控制、循环/随机和音量，标题上方显示播放器名和播放/暂停状态；弹窗打开时，空格播放/暂停，方向键前后 5 秒。
+
+![大卡片的深色与浅色两套外观](screenshots/expanded.png)
 
 ## 跟随播放器
 
@@ -63,7 +69,7 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 
 ## 配置
 
-右键部件，选「配置」。设置对话框分「顶栏」和「桌面」两页，两边的选项互不影响。
+右键部件，选「配置」。设置对话框分「顶栏」「展开卡片」「桌面」三页，三边的选项互不影响。
 
 ### 顶栏
 
@@ -74,6 +80,7 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 | 显示上一首/下一首 | 开 / 关 | 开 |
 | 显示进度线 | 开 / 关 | 开 |
 | 显示圆角底色 | 开 / 关 | 开 |
+| 单击展开大卡片 | 开 / 关 | 开 |
 | 控件宽度 | 120–400 px | 240 px |
 | 字号 | 跟随面板高度 / 10–24 px | 跟随面板高度 |
 | 自动布局 | 开 / 关 | 开 |
@@ -85,6 +92,19 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 | 按钮间距 | 0–12 px | 7 px |
 
 「自动布局」打开时，紧凑条继续跟随面板高度缩放；关掉后就用上表里的像素值控制封面、按钮、内边距和三种间距。字号有单独的「跟随面板高度」开关。所有尺寸仍会按顶栏高度收紧；顶栏空间不足时，歌曲名称和上一首/下一首会自动收起，最窄只剩封面。
+
+### 展开卡片
+
+| 项 | 取值 | 默认 |
+|---|---|---|
+| 外观 | 封面晕染 / 封面切块 | 封面晕染 |
+| 显示专辑名 | 开 / 关 | 开 |
+| 显示音量控制 | 开 / 关 | 开 |
+| 标题字号 | 16–22 px | 20 px |
+| 卡片宽度 | 360–520 px | 420 px |
+| 卡片高度 | 220–340 px | 240 px |
+
+这些设置只影响从顶栏展开的大卡片；顶栏紧凑条和桌面卡片仍使用各自的设置。大卡片默认 420 × 240、标题 20 px。
 
 ### 桌面
 
@@ -124,6 +144,12 @@ python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
 
 预览台通过 `dev/gallery/contents/ui/cards` 这个软链接引用部件本体，所以预览的就是最终安装的那份文件。它也会按系统语言加载部件包里的翻译。
 
+展开大卡片有一份独立预览，包含深浅两套配色、两种外观、空闲态和允许的最小尺寸：
+
+```bash
+python3 dev/preview.py dev/gallery/contents/ui/expanded-preview.qml /tmp/expanded.png 2800
+```
+
 在真实 Plasma 里单独调试一个部件：
 
 ```bash
@@ -136,13 +162,16 @@ plasmawindowed org.meteorimpact.musiccard
 package/org.meteorimpact.musiccard/   部件本体，可直接安装
   metadata.json
   contents/config/main.xml            配置项定义
-  contents/config/config.qml          注册两个配置页
+  contents/config/config.qml          注册三个配置页
   contents/ui/main.qml                PlasmoidItem、右键动作、两种 representation
   contents/ui/PlayerBridge.qml        MPRIS 桥：播放器选择、进度、控制方法
   contents/ui/WashCard.qml            封面晕染外观
   contents/ui/SplitCard.qml           封面切块外观
+  contents/ui/ExpandedCard.qml        顶栏弹出层里的大卡片
+  contents/ui/PlayerKicker.qml        播放器名与播放/暂停状态行
   contents/ui/CompactCard.qml         自适应面板紧凑条
   contents/ui/configPanel.qml         顶栏设置页
+  contents/ui/configExpanded.qml      展开卡片设置页
   contents/ui/configDesktop.qml       桌面设置页
   contents/ui/*.qml                   共用组件（封面、进度条、音量、按钮）
   contents/ui/ColorUtils.js           HSL 归一化、主色采样、明暗判断
@@ -154,12 +183,12 @@ po/
   zh_CN.po                            简体中文翻译
 dev/
   preview.py                          PySide6 离屏渲染
-  gallery/                            深浅配色预览台，含空闲态和面板态
+  gallery/                            深浅配色预览台，含空闲态、展开卡片和面板态
   build-locale.sh                     把 po 编译进部件包
   extract-strings.py                  从 i18n 家族调用重抽模板
   check-translations.sh               检查缺失、未翻译和模糊条目
   update-translations.sh              抽取、合并、检查、重编
-prototype/                            A/B/C 三个方向的 HTML 原型
+prototype/                            A/B/C 三个方向和顶栏展开的 HTML 原型
   assets/                             原型里用的示例封面
 screenshots/                          本文用到的截图
 ```
@@ -175,6 +204,7 @@ screenshots/                          本文用到的截图
 - MPRIS 的 position 更新很粗，桥接层用 250ms 定时器本地推进位置，再在播放器事件里重新同步，否则进度条会一跳一跳。
 - Qt 6.9 起 MultiEffect 的颜色调整是增量语义：`saturation` 0 表示不变，-1 是全灰。旧写法 `saturation: 1.0`（旧语义下等于不变）在新 Qt 上会把封面拉成过饱和、和原图对不上，所以 `MaskedImage` 现在只负责圆角和模糊，不动颜色。
 - 面板紧凑表示的尺寸由根节点上的 `Layout.*` 附加属性决定。不声明这组属性时，面板会把它当成图标大小的方块：之前 51px 高的顶栏只给紧凑条 43px 宽，内容就画到相邻部件上了。`CompactCard` 现在声明了 `Layout.minimumWidth`、`Layout.preferredWidth` 等尺寸提示。
+- 面板里把 `Plasmoid.expanded` 设成 `true`，shell 就会在弹窗里显示 `fullRepresentation`；桌面上这个属性不用，`fullRepresentation` 本身就是桌面卡片。用 `Plasmoid.formFactor !== PlasmaCore.Types.Planar` 区分两种情况。弹窗底板、点击外部和 Esc 都由 shell 处理，部件只负责卡片尺寸和设置 `expanded`。
 
 ## 已知限制
 

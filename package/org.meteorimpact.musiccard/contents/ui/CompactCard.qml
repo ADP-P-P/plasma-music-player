@@ -30,6 +30,11 @@ Item {
     property int titleGapPx: 7
     property int buttonGapPx: 7
 
+    // 顶栏点击展开：只覆盖非按钮区域，按钮自己的 MouseArea 在更上层。
+    property bool clickOpens: true
+    property bool expanded: false
+    signal expandRequested(bool open)
+
     // 把这组 Layout 尺寸提示交给 Plasma 面板。
     // 没有它们时面板会把紧凑条当成和面板等高的小方块（之前顶栏里只有 43×43），
     // 内容就会溢出到相邻的应用菜单上。
@@ -236,6 +241,15 @@ Item {
                 onClicked: compact.bridge.next()
             }
         }
+
+        // 控件区的空白和禁用按钮不应该落到整条展开区上：
+        // 这里用一个透明的 MouseArea 吃掉这些点击，启用中的按钮仍然在它上面。
+        MouseArea {
+            anchors.fill: controls
+            z: -1
+            acceptedButtons: Qt.LeftButton
+            enabled: compact.controlsVisible
+        }
     }
 
     // 底部进度线
@@ -261,5 +275,22 @@ Item {
         radius: 1
         color: compact.textColor
         visible: compact.showProgress && !compact.idle
+    }
+
+    // 背景点击区：放在所有内容下面，按钮的 MouseArea 会优先接收事件。
+    // onPressed 先记住展开状态，避免弹出层因点击顶栏收起后又被 onClicked 重新打开。
+    MouseArea {
+        id: expandArea
+        anchors.fill: parent
+        z: -1
+        acceptedButtons: Qt.LeftButton
+        enabled: compact.clickOpens
+        hoverEnabled: true
+        cursorShape: compact.clickOpens ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+        property bool wasExpanded: false
+
+        onPressed: expandArea.wasExpanded = compact.expanded
+        onClicked: compact.expandRequested(!expandArea.wasExpanded)
     }
 }

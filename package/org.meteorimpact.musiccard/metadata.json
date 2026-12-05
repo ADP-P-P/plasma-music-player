@@ -16,7 +16,7 @@
     "License": "MIT",
     "Name": "Music Card",
     "Name[zh_CN]": "音乐卡片",
-    "Version": "1.0.0",
+    "Version": "1.1.0",
     "Website": "https://github.com/meteorimpact"
   },
   "X-Plasma-API-Minimum-Version": "6.0",

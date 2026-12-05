@@ -15,6 +15,7 @@ KCM.SimpleKCM {
     property bool cfg_panelShowPrevNext: true
     property bool cfg_panelShowProgress: true
     property bool cfg_panelShowBackground: true
+    property bool cfg_panelClickOpens: true
     property int cfg_panelWidth: 240
     property bool cfg_panelAutoLayout: true
     property bool cfg_panelFontAuto: true
@@ -31,6 +32,7 @@ KCM.SimpleKCM {
     property bool cfg_panelShowPrevNextDefault: true
     property bool cfg_panelShowProgressDefault: true
     property bool cfg_panelShowBackgroundDefault: true
+    property bool cfg_panelClickOpensDefault: true
     property int cfg_panelWidthDefault: 240
     property bool cfg_panelAutoLayoutDefault: true
     property bool cfg_panelFontAutoDefault: true
@@ -85,6 +87,12 @@ KCM.SimpleKCM {
                 text: i18n("Rounded background")
                 checked: page.cfg_panelShowBackground
                 onToggled: page.cfg_panelShowBackground = checked
+            }
+
+            QQC2.CheckBox {
+                text: i18n("Click to open large card")
+                checked: page.cfg_panelClickOpens
+                onToggled: page.cfg_panelClickOpens = checked
             }
 
             QQC2.Label {

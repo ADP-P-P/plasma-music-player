@@ -1,6 +1,6 @@
 # Music Card
 
-Music Card is a KDE Plasma 6 applet that shows what your desktop is playing. It reads any player that exposes MPRIS, so Open Orpheus, Elisa, Chromium, Spotify and VLC work without extra setup. There are two card designs, and a right-click switches between them. Colours follow the Plasma theme; the accent colour is sampled from the album cover. The interface follows your system language, with English and Simplified Chinese catalogs included.
+Music Card is a KDE Plasma 6 applet that shows what your desktop is playing. It reads any player that exposes MPRIS, so Open Orpheus, Elisa, Chromium, Spotify and VLC work without extra setup. There are two card designs, and a right-click switches between them. In a panel, clicking the strip opens a larger card with its own settings. Colours follow the Plasma theme; the accent colour is sampled from the album cover. The interface follows your system language, with English and Simplified Chinese catalogs included.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -23,6 +23,12 @@ Switch designs from the right-click menu, or from the applet's configuration dia
 Play/pause, previous, next, volume (click the speaker to mute, drag the bar to set a level), loop (off, playlist, track) and shuffle. The progress bar can be clicked or dragged; while you drag, the position previews locally and commits when you release.
 
 Clicking the cover raises the player's own window. Double-clicking an empty part of the card toggles playback, and scrolling over the card changes volume through Plasma's OSD. The right-click menu has shortcuts for switching designs, opening the player and play/pause.
+
+## Large card from the panel
+
+In a panel, click the cover, title or an empty part of the strip to open a larger card below the widget. The play and previous/next buttons keep their own actions. Click outside, press Esc, or click the strip again to close it. The large card has its own page in the settings dialog, so it can use a different design from the desktop card. It shows the cover, title, artist, album, progress, transport, loop/shuffle and volume; the player name and playing/paused state sit above the title. With the popup open, Space toggles playback and the arrow keys seek by five seconds.
+
+![The large card in dark and light themes, both designs](screenshots/expanded.png)
 
 ## Player following
 
@@ -63,7 +69,7 @@ The uninstaller removes the applet only; your desktop layout stays as it is.
 
 ## Configuration
 
-Right-click the applet and choose *Configure*. The dialog has two pages, so the panel strip and the desktop card are configured separately.
+Right-click the applet and choose *Configure*. The dialog has three pages: Panel, Expanded card and Desktop, so the strip, the large card and the desktop card are configured separately.
 
 ### Panel
 
@@ -74,6 +80,7 @@ Right-click the applet and choose *Configure*. The dialog has two pages, so the 
 | Show previous/next | on / off | on |
 | Show progress line | on / off | on |
 | Show rounded background | on / off | on |
+| Click to open large card | on / off | on |
 | Widget width | 120–400 px | 240 px |
 | Font size | follow panel height / 10–24 px | follow panel height |
 | Auto layout | on / off | on |
@@ -85,6 +92,19 @@ Right-click the applet and choose *Configure*. The dialog has two pages, so the 
 | Button gap | 0–12 px | 7 px |
 
 With *Auto layout* on, the strip keeps following the panel height. Turn it off to use the pixel values above for the cover, buttons, padding and the three gaps. The font size has its own *Follow panel height* switch. Every size is still capped by the panel height, and when the panel is too narrow the track title and previous/next buttons hide automatically; at the narrowest the strip shows only the cover.
+
+### Expanded card
+
+| Option | Values | Default |
+|---|---|---|
+| Design | cover wash / cover split | cover wash |
+| Show album | on / off | on |
+| Show volume | on / off | on |
+| Title font size | 16–22 px | 20 px |
+| Card width | 360–520 px | 420 px |
+| Card height | 220–340 px | 240 px |
+
+These settings only affect the card opened from the panel. The panel strip and the desktop card keep their own settings. The large card defaults to 420 × 240 with a 20 px title.
 
 ### Desktop
 
@@ -124,6 +144,12 @@ python3 dev/preview.py dev/gallery/contents/ui/main.qml /tmp/gallery.png 2800
 
 The gallery imports the components through `dev/gallery/contents/ui/cards`, a symlink to `package/org.meteorimpact.musiccard/contents/ui`, so it previews the same files that get installed. The previewer also loads the packaged catalogs for your system language.
 
+The expanded card has its own preview set, with both designs in dark and light themes plus the idle state and the smallest allowed size:
+
+```bash
+python3 dev/preview.py dev/gallery/contents/ui/expanded-preview.qml /tmp/expanded.png 2800
+```
+
 The click-to-expand interaction is prototyped in `prototype/expand.html`. Open it in a browser, click the panel strip, and use the toolbar to switch theme, design and player state; the settings panel on the page edits the expanded card independently.
 
 To debug one applet inside a running Plasma session:
@@ -138,13 +164,16 @@ plasmawindowed org.meteorimpact.musiccard
 package/org.meteorimpact.musiccard/   the installable applet
   metadata.json
   contents/config/main.xml            configuration keys
-  contents/config/config.qml          registers the two configuration pages
+  contents/config/config.qml          registers the three configuration pages
   contents/ui/main.qml                PlasmoidItem, context actions, both representations
   contents/ui/PlayerBridge.qml        MPRIS bridge: player selection, position, controls
   contents/ui/WashCard.qml            cover wash design
   contents/ui/SplitCard.qml           cover split design
+  contents/ui/ExpandedCard.qml        large card loaded in the panel popup
+  contents/ui/PlayerKicker.qml        player name and playing/paused line
   contents/ui/CompactCard.qml         responsive panel strip
   contents/ui/configPanel.qml         panel settings page
+  contents/ui/configExpanded.qml      large-card settings page
   contents/ui/configDesktop.qml       desktop settings page
   contents/ui/*.qml                   shared pieces (cover, seek bar, volume, buttons)
   contents/ui/ColorUtils.js           HSL normalisation, dominant colour, light/dark test
@@ -156,7 +185,7 @@ po/
   zh_CN.po                            Simplified Chinese translations
 dev/
   preview.py                          PySide6 offscreen renderer
-  gallery/                            light/dark gallery with idle and panel states
+  gallery/                            light/dark gallery with idle, expanded and panel states
   build-locale.sh                     compile po files into the package
   extract-strings.py                  rebuild the template from i18n-family calls
   check-translations.sh               check for missing, untranslated or fuzzy entries
@@ -177,6 +206,7 @@ screenshots/                          images used in this README
 - MPRIS position updates are coarse, so the bridge advances the position locally on a 250 ms timer and resynchronises on player events. Without that the progress bar jumps.
 - Since Qt 6.9, MultiEffect's colour adjustments are deltas: `saturation` 0 means unchanged and -1 is fully grey. The old `saturation: 1.0` (unchanged under the previous semantics) oversaturates covers on newer Qt, so `MaskedImage` now only rounds and blurs the cover and leaves its colours alone.
 - A panel applet's compact representation only gets a useful size from the `Layout.*` attached properties on its root item. Without them the panel treats the applet as an icon-sized square, which squeezed the strip to 43 px in a 51 px panel and let its controls draw over the neighbouring widget. `CompactCard` now declares `Layout.minimumWidth`, `Layout.preferredWidth` and friends.
+- In a panel, `Plasmoid.expanded = true` makes the shell show `fullRepresentation` in its popup; on the desktop the same property is unused and `fullRepresentation` is the desktop card. `Plasmoid.formFactor !== PlasmaCore.Types.Planar` distinguishes the two cases. The shell handles the popup background, outside clicks and Esc, so the applet only has to size the card and set `expanded`.
 
 ## Known limitations
 

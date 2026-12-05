@@ -49,6 +49,20 @@ PlasmoidItem {
     readonly property int desktopWidth: root.clampInt(Plasmoid.configuration.desktopWidth, 360, 300, 600)
     readonly property int desktopHeight: root.clampInt(Plasmoid.configuration.desktopHeight, 180, 150, 360)
 
+    // 顶栏点击展开的大卡片：外观、显示项、字号和尺寸都是独立设置。
+    // inPanel 用 formFactor 判断：面板里是 Horizontal/Vertical，桌面是 Planar。
+    readonly property bool inPanel: Plasmoid.formFactor !== PlasmaCore.Types.Planar
+    readonly property bool panelClickOpens: Plasmoid.configuration.panelClickOpens !== false
+    readonly property string expandedStyle: Plasmoid.configuration.expandedStyle === "split" ? "split" : "wash"
+    readonly property bool expandedShowAlbum: Plasmoid.configuration.expandedShowAlbum !== false
+    readonly property bool expandedShowVolume: Plasmoid.configuration.expandedShowVolume !== false
+    readonly property int expandedFontSize: root.clampInt(Plasmoid.configuration.expandedFontSize, 20, 16, 22)
+    readonly property int expandedWidth: root.clampInt(Plasmoid.configuration.expandedWidth, 420, 360, 520)
+    readonly property int expandedHeight: root.clampInt(Plasmoid.configuration.expandedHeight, 240, 220, 340)
+
+    // 键盘 Space/Enter 激活紧凑条时，由 Plasma 统一处理展开状态
+    activationTogglesExpanded: true
+
     PlayerBridge { id: playerBridge }
 
     toolTipMainText: playerBridge.hasPlayer ? playerBridge.track : i18n("Nothing playing")
@@ -110,20 +124,57 @@ PlasmoidItem {
         coverGapPx: root.panelCoverGap
         titleGapPx: root.panelTitleGap
         buttonGapPx: root.panelButtonGap
+        clickOpens: root.panelClickOpens
+        expanded: Plasmoid.expanded
+        onExpandRequested: function(open) {
+            Plasmoid.expanded = open;
+        }
     }
 
     fullRepresentation: Item {
         id: full
-        implicitWidth: root.desktopWidth
-        implicitHeight: root.desktopHeight
-        Layout.minimumWidth: 300
-        Layout.minimumHeight: 150
-        Layout.preferredWidth: root.desktopWidth
-        Layout.preferredHeight: root.desktopHeight
+        // 面板里 fullRepresentation 是弹出层内容，桌面里它就是桌面卡片；
+        // 两者的默认尺寸和最小/最大值分开设置。
+        implicitWidth: root.inPanel ? root.expandedWidth : root.desktopWidth
+        implicitHeight: root.inPanel ? root.expandedHeight : root.desktopHeight
+        Layout.minimumWidth: root.inPanel ? 360 : 300
+        Layout.minimumHeight: root.inPanel ? 220 : 150
+        Layout.preferredWidth: implicitWidth
+        Layout.preferredHeight: implicitHeight
+        Layout.maximumWidth: root.inPanel ? 520 : Infinity
+        Layout.maximumHeight: root.inPanel ? 340 : Infinity
+
+        Keys.enabled: root.inPanel
+        Keys.onPressed: (event) => {
+            if (event.key === Qt.Key_Space) {
+                playerBridge.playPause();
+                event.accepted = true;
+            } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
+                if (!playerBridge.canSeek) {
+                    return;
+                }
+                const delta = event.key === Qt.Key_Left ? -5 : 5;
+                playerBridge.commitSeek(playerBridge.positionSec + delta);
+                event.accepted = true;
+            }
+        }
 
         Loader {
             anchors.fill: parent
-            sourceComponent: root.style === "split" ? splitComponent : washComponent
+            sourceComponent: root.inPanel
+                ? expandedComponent
+                : (root.style === "split" ? splitComponent : washComponent)
+        }
+        Component {
+            id: expandedComponent
+            ExpandedCard {
+                bridge: playerBridge
+                uiPalette: root.uiPalette
+                style: root.expandedStyle
+                showAlbum: root.expandedShowAlbum
+                showVolume: root.expandedShowVolume
+                baseFontSize: root.expandedFontSize
+            }
         }
         Component {
             id: washComponent

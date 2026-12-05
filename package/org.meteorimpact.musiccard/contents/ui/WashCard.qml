@@ -14,6 +14,7 @@ Item {
     property bool showAlbum: true
     property bool showVolume: true
     property int baseFontSize: 16
+    property bool expanded: false
 
     readonly property bool dark: palette ? uiPalette.dark : ColorUtils.isDark(Kirigami.Theme.backgroundColor)
     readonly property color textColor: palette ? uiPalette.text : Kirigami.Theme.textColor
@@ -27,18 +28,42 @@ Item {
     readonly property bool hasArt: !idle && bridge.artUrl.length > 0
     readonly property string titleText: idle ? i18n("Nothing playing") : bridge.track
     readonly property string artistText: idle ? i18n("No player available") : bridge.artist
-    readonly property string albumText: idle ? "" : bridge.album
+    readonly property string albumText: idle ? (expanded ? i18n("Player idle") : "") : bridge.album
     readonly property bool loopActive: !idle && bridge.loopStatus !== Mpris.LoopStatus.None
     readonly property bool shuffleActive: !idle && bridge.shuffleStatus === Mpris.ShuffleStatus.On
 
-    // 标题字号由设置页控制，其余文字按层级跟着变
-    readonly property int artistFontSize: Math.max(9, card.baseFontSize - 4)
-    readonly property int albumFontSize: Math.max(8, card.baseFontSize - 6)
-    readonly property int timeFontSize: Math.max(8, card.baseFontSize - 6)
+    // 标题字号由设置页控制，其余文字和控件按层级跟着变。
+    // expanded 只用于顶栏弹出的大卡片；桌面卡片保持原来的 74px 封面和紧凑排版。
+    readonly property int coverSize: expanded ? 96 : 74
+    readonly property int coverRadius: expanded ? 14 : 11
+    readonly property int contentLeft: expanded ? 22 : 16
+    readonly property int contentRight: expanded ? 22 : 16
+    readonly property int contentTop: expanded ? 20 : 15
+    readonly property int contentBottom: expanded ? 18 : 14
+    readonly property int coverGap: expanded ? 16 : 13
+    readonly property int metaSpacing: expanded ? 3 : 5
+    readonly property int artistFontSize: expanded ? Math.max(11, baseFontSize - 6) : Math.max(9, baseFontSize - 4)
+    readonly property int albumFontSize: expanded ? Math.max(9, baseFontSize - 9) : Math.max(8, baseFontSize - 6)
+    readonly property int timeFontSize: expanded ? Math.max(9, baseFontSize - 10) : Math.max(8, baseFontSize - 6)
+    readonly property int progressMargin: expanded ? 6 : 9
+    readonly property int progressGap: expanded ? 11 : 9
+    readonly property int controlsMargin: expanded ? 7 : 8
+    readonly property int controlsHeight: expanded ? 40 : 34
+    readonly property int playDiameter: expanded ? 40 : 34
+    readonly property int navButtonSize: expanded ? 30 : 27
+    readonly property int navIconSize: 17
+    readonly property int smallButtonSize: expanded ? 30 : 26
+    readonly property int smallIconSize: expanded ? 17 : 15
+    readonly property int volumeIconSize: expanded ? 15 : 14
+    readonly property int volumeButtonSize: expanded ? 24 : 20
+    readonly property int volumeTrackWidth: expanded ? 54 : 36
+    readonly property int volumeGap: expanded ? 7 : 6
 
     CoverArt { id: sampler; source: card.hasArt ? card.bridge.artUrl : "" }
     readonly property color tint: sampler.valid ? ColorUtils.washTint(sampler.dominantColor, dark)
                                                 : ColorUtils.washTint(highlight, dark)
+    readonly property color accent: sampler.valid ? ColorUtils.accentFrom(sampler.dominantColor, dark)
+                                                   : ColorUtils.accentFrom(highlight, dark)
 
     // ---- 背景 ----
     Rectangle {
@@ -52,7 +77,7 @@ Item {
         source: card.hasArt ? card.bridge.artUrl : ""
         blurred: true
         blurAmount: 0.9
-        decodeSize: 128
+        decodeSize: card.expanded ? 256 : 128
     }
     Rectangle {
         anchors.fill: parent
@@ -77,29 +102,29 @@ Item {
     // ---- 内容 ----
     ColumnLayout {
         anchors.fill: parent
-        anchors.leftMargin: 16
-        anchors.rightMargin: 16
-        anchors.topMargin: 15
-        anchors.bottomMargin: 14
+        anchors.leftMargin: card.contentLeft
+        anchors.rightMargin: card.contentRight
+        anchors.topMargin: card.contentTop
+        anchors.bottomMargin: card.contentBottom
         spacing: 0
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.preferredHeight: 74
-            spacing: 13
+            Layout.preferredHeight: card.coverSize
+            spacing: card.coverGap
 
             Item {
-                Layout.preferredWidth: 74
-                Layout.preferredHeight: 74
+                Layout.preferredWidth: card.coverSize
+                Layout.preferredHeight: card.coverSize
                 Rectangle {
                     anchors.fill: parent
-                    radius: 11
+                    radius: card.coverRadius
                     visible: !card.hasArt
                     color: ColorUtils.alpha(card.textColor, 0.09)
                 }
                 MaskedImage {
                     anchors.fill: parent
-                    radius: 11
+                    radius: card.coverRadius
                     source: card.hasArt ? card.bridge.artUrl : ""
                 }
                 TintedIcon {
@@ -120,8 +145,15 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
-                spacing: 5
+                spacing: card.metaSpacing
 
+                PlayerKicker {
+                    visible: card.expanded
+                    Layout.fillWidth: true
+                    bridge: card.bridge
+                    faintColor: card.faintColor
+                    accentColor: card.accent
+                }
                 Text {
                     Layout.fillWidth: true
                     text: card.titleText
@@ -133,6 +165,7 @@ Item {
                 }
                 Text {
                     Layout.fillWidth: true
+                    visible: !(card.expanded && card.idle)
                     text: card.artistText
                     color: card.dimColor
                     font.pixelSize: card.artistFontSize
@@ -155,9 +188,9 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: 9
+            Layout.topMargin: card.progressMargin
             Layout.preferredHeight: Math.max(14, card.timeFontSize + 4)
-            spacing: 9
+            spacing: card.progressGap
 
             Text {
                 text: Format.time(card.bridge ? card.bridge.positionSec : 0)
@@ -170,6 +203,7 @@ Item {
                 value: card.bridge ? card.bridge.progress : 0
                 fillColor: card.textColor
                 trackColor: ColorUtils.alpha(card.textColor, 0.22)
+                showKnob: !(card.expanded && card.idle)
                 interactive: !!(card.bridge && card.bridge.canSeek)
                 onSeekStarted: card.bridge.beginSeek()
                 onSeekMoved: (fraction) => card.bridge.previewSeek(fraction * card.bridge.lengthSec)
@@ -185,14 +219,17 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: 8
-            Layout.preferredHeight: 34
+            Layout.topMargin: card.controlsMargin
+            Layout.preferredHeight: card.controlsHeight
             spacing: 1
+            opacity: card.expanded && card.idle ? 0.38 : 1.0
 
             IconButton {
                 iconSource: "assets/shuffle.svg"
                 iconColor: card.shuffleActive ? card.textColor : card.faintColor
                 hoverColor: card.hoverColor
+                iconSize: card.smallIconSize
+                buttonSize: card.smallButtonSize
                 tooltip: i18n("Shuffle")
                 onClicked: card.bridge.toggleShuffle()
             }
@@ -200,16 +237,16 @@ Item {
                 iconSource: "assets/prev.svg"
                 iconColor: card.dimColor
                 hoverColor: card.hoverColor
-                iconSize: 17
-                buttonSize: 27
+                iconSize: card.navIconSize
+                buttonSize: card.navButtonSize
                 tooltip: i18n("Previous")
                 enabled: !!(card.bridge && card.bridge.canGoPrevious)
                 onClicked: card.bridge.previous()
             }
             PlayButton {
-                Layout.preferredWidth: 34
-                Layout.preferredHeight: 34
-                diameter: 34
+                Layout.preferredWidth: card.playDiameter
+                Layout.preferredHeight: card.playDiameter
+                diameter: card.playDiameter
                 bridge: card.bridge
                 circleColor: card.textColor
                 iconColor: card.bgColor
@@ -218,8 +255,8 @@ Item {
                 iconSource: "assets/next.svg"
                 iconColor: card.dimColor
                 hoverColor: card.hoverColor
-                iconSize: 17
-                buttonSize: 27
+                iconSize: card.navIconSize
+                buttonSize: card.navButtonSize
                 tooltip: i18n("Next")
                 enabled: !!(card.bridge && card.bridge.canGoNext)
                 onClicked: card.bridge.next()
@@ -228,6 +265,8 @@ Item {
                 iconSource: "assets/loop.svg"
                 iconColor: card.loopActive ? card.textColor : card.faintColor
                 hoverColor: card.hoverColor
+                iconSize: card.smallIconSize
+                buttonSize: card.smallButtonSize
                 tooltip: card.loopActive ? i18n("Loop: on") : i18n("Loop: off")
                 onClicked: card.bridge.cycleLoop()
             }
@@ -240,6 +279,10 @@ Item {
                 fillColor: card.textColor
                 trackColor: ColorUtils.alpha(card.textColor, 0.22)
                 hoverColor: card.hoverColor
+                iconSize: card.volumeIconSize
+                buttonSize: card.volumeButtonSize
+                trackWidth: card.volumeTrackWidth
+                gap: card.volumeGap
             }
         }
     }
