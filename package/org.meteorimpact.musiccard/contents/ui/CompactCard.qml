@@ -6,7 +6,7 @@ import "ColorUtils.js" as ColorUtils
 // 面板紧凑条：宽高自适应。
 // 宽度够时是「封面 + 歌名 + 上一首/播放/下一首」；
 // 变窄时依次收起上一首/下一首、歌名，最窄只剩封面，绝不画到相邻控件上。
-Item {
+MouseArea {
     id: compact
     property var bridge
     property var uiPalette
@@ -30,10 +30,32 @@ Item {
     property int titleGapPx: 7
     property int buttonGapPx: 7
 
-    // 顶栏点击展开：只覆盖非按钮区域，按钮自己的 MouseArea 在更上层。
+    // 顶栏点击展开：根节点自己就是 MouseArea（和 kde-awaker 的紧凑表示一致），
+    // 子按钮的 MouseArea 会更早接住自己的点击，空白/封面/歌名才会落到这里。
+    property var rootItem
     property bool clickOpens: true
     property bool expanded: false
+    property bool wasExpanded: false
     signal expandRequested(bool open)
+
+    acceptedButtons: Qt.LeftButton
+    hoverEnabled: true
+    cursorShape: compact.clickOpens ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+    onPressed: compact.wasExpanded = compact.expanded
+    onClicked: {
+        if (!compact.clickOpens) {
+            return;
+        }
+        const open = !compact.wasExpanded;
+        // 面板里直接操作 PlasmoidItem.expanded，和 kde-awaker 的紧凑表示一致；
+        // gallery 里没有 rootItem，就退回信号，方便离屏测试。
+        if (compact.rootItem) {
+            compact.rootItem.expanded = open;
+        } else {
+            compact.expandRequested(open);
+        }
+    }
 
     // 把这组 Layout 尺寸提示交给 Plasma 面板。
     // 没有它们时面板会把紧凑条当成和面板等高的小方块（之前顶栏里只有 43×43），
@@ -277,20 +299,4 @@ Item {
         visible: compact.showProgress && !compact.idle
     }
 
-    // 背景点击区：放在所有内容下面，按钮的 MouseArea 会优先接收事件。
-    // onPressed 先记住展开状态，避免弹出层因点击顶栏收起后又被 onClicked 重新打开。
-    MouseArea {
-        id: expandArea
-        anchors.fill: parent
-        z: -1
-        acceptedButtons: Qt.LeftButton
-        enabled: compact.clickOpens
-        hoverEnabled: true
-        cursorShape: compact.clickOpens ? Qt.PointingHandCursor : Qt.ArrowCursor
-
-        property bool wasExpanded: false
-
-        onPressed: expandArea.wasExpanded = compact.expanded
-        onClicked: compact.expandRequested(!expandArea.wasExpanded)
-    }
 }

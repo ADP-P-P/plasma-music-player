@@ -60,8 +60,6 @@ PlasmoidItem {
     readonly property int expandedWidth: root.clampInt(Plasmoid.configuration.expandedWidth, 420, 360, 520)
     readonly property int expandedHeight: root.clampInt(Plasmoid.configuration.expandedHeight, 240, 220, 340)
 
-    // 键盘 Space/Enter 激活紧凑条时，由 Plasma 统一处理展开状态
-    activationTogglesExpanded: true
 
     PlayerBridge { id: playerBridge }
 
@@ -108,6 +106,7 @@ PlasmoidItem {
     }
 
     compactRepresentation: CompactCard {
+        rootItem: root
         bridge: playerBridge
         uiPalette: root.uiPalette
         showCover: root.panelShowCover
