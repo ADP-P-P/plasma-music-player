@@ -125,7 +125,9 @@ PlasmoidItem {
         titleGapPx: root.panelTitleGap
         buttonGapPx: root.panelButtonGap
         clickOpens: root.panelClickOpens
-        expanded: Plasmoid.expanded
+        // 启动时 Plasmoid.expanded 可能尚未初始化，明确转成 bool，
+        // 避免 “Unable to assign [undefined] to bool” 警告。
+        expanded: Plasmoid.expanded === true
         onExpandRequested: function(open) {
             Plasmoid.expanded = open;
         }
