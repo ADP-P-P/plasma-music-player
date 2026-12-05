@@ -44,6 +44,34 @@ KCM.SimpleKCM {
     property int cfg_panelTitleGapDefault: 7
     property int cfg_panelButtonGapDefault: 7
 
+    // 配置对话框会把所有 cfg_* 键作为 initialProperties 传给当前页；
+    // 补齐另外两页的键，避免 “SimpleKCM does not have a property” 警告。
+    // 这些属性只用于接收/回写配置，不在本页显示。
+    property string cfg_style: "wash"
+    property bool cfg_showAlbum: true
+    property bool cfg_showVolume: true
+    property int cfg_desktopFontSize: 16
+    property int cfg_desktopWidth: 360
+    property int cfg_desktopHeight: 180
+    property string cfg_expandedStyle: "wash"
+    property bool cfg_expandedShowAlbum: true
+    property bool cfg_expandedShowVolume: true
+    property int cfg_expandedFontSize: 20
+    property int cfg_expandedWidth: 420
+    property int cfg_expandedHeight: 240
+    property string cfg_styleDefault: "wash"
+    property bool cfg_showAlbumDefault: true
+    property bool cfg_showVolumeDefault: true
+    property int cfg_desktopFontSizeDefault: 16
+    property int cfg_desktopWidthDefault: 360
+    property int cfg_desktopHeightDefault: 180
+    property string cfg_expandedStyleDefault: "wash"
+    property bool cfg_expandedShowAlbumDefault: true
+    property bool cfg_expandedShowVolumeDefault: true
+    property int cfg_expandedFontSizeDefault: 20
+    property int cfg_expandedWidthDefault: 420
+    property int cfg_expandedHeightDefault: 240
+
     ColumnLayout {
         anchors.left: parent.left
         anchors.right: parent.right

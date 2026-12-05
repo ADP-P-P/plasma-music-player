@@ -24,6 +24,54 @@ KCM.SimpleKCM {
     property int cfg_desktopWidthDefault: 360
     property int cfg_desktopHeightDefault: 180
 
+    // 配置对话框会把所有 cfg_* 键作为 initialProperties 传给当前页；
+    // 补齐另外两页的键，避免 “SimpleKCM does not have a property” 警告。
+    // 这些属性只用于接收/回写配置，不在本页显示。
+    property bool cfg_panelShowCover: true
+    property bool cfg_panelShowTitle: true
+    property bool cfg_panelShowPrevNext: true
+    property bool cfg_panelShowProgress: true
+    property bool cfg_panelShowBackground: true
+    property bool cfg_panelClickOpens: true
+    property int cfg_panelWidth: 240
+    property bool cfg_panelAutoLayout: true
+    property bool cfg_panelFontAuto: true
+    property int cfg_panelFontSize: 13
+    property int cfg_panelCoverSize: 28
+    property int cfg_panelButtonSize: 27
+    property int cfg_panelPadding: 6
+    property int cfg_panelCoverGap: 7
+    property int cfg_panelTitleGap: 7
+    property int cfg_panelButtonGap: 7
+    property string cfg_expandedStyle: "wash"
+    property bool cfg_expandedShowAlbum: true
+    property bool cfg_expandedShowVolume: true
+    property int cfg_expandedFontSize: 20
+    property int cfg_expandedWidth: 420
+    property int cfg_expandedHeight: 240
+    property bool cfg_panelShowCoverDefault: true
+    property bool cfg_panelShowTitleDefault: true
+    property bool cfg_panelShowPrevNextDefault: true
+    property bool cfg_panelShowProgressDefault: true
+    property bool cfg_panelShowBackgroundDefault: true
+    property bool cfg_panelClickOpensDefault: true
+    property int cfg_panelWidthDefault: 240
+    property bool cfg_panelAutoLayoutDefault: true
+    property bool cfg_panelFontAutoDefault: true
+    property int cfg_panelFontSizeDefault: 13
+    property int cfg_panelCoverSizeDefault: 28
+    property int cfg_panelButtonSizeDefault: 27
+    property int cfg_panelPaddingDefault: 6
+    property int cfg_panelCoverGapDefault: 7
+    property int cfg_panelTitleGapDefault: 7
+    property int cfg_panelButtonGapDefault: 7
+    property string cfg_expandedStyleDefault: "wash"
+    property bool cfg_expandedShowAlbumDefault: true
+    property bool cfg_expandedShowVolumeDefault: true
+    property int cfg_expandedFontSizeDefault: 20
+    property int cfg_expandedWidthDefault: 420
+    property int cfg_expandedHeightDefault: 240
+
     ColumnLayout {
         anchors.left: parent.left
         anchors.right: parent.right
