@@ -678,9 +678,11 @@
     const closed = params.get("closed") === "1";
     const forceOpen = params.get("open") === "1";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (forceOpen) {
+    if (closed) {
+      setOpen(false, { focus: false });
+    } else if (forceOpen) {
       setOpen(true, { focus: false });
-    } else if (!closed) {
+    } else {
       if (reduceMotion) {
         setOpen(true, { focus: false });
       } else {
