@@ -11,6 +11,8 @@ KCM.SimpleKCM {
 
     // 名字对应 main.xml 里的 entry；默认值同时写进 *Default，供「默认」按钮使用。
     property string cfg_expandedStyle: "wash"
+    property int cfg_expandedRadius: 18
+    property bool cfg_expandedShowAppBadge: true
     property bool cfg_expandedShowAlbum: true
     property bool cfg_expandedShowVolume: true
     property int cfg_expandedFontSize: 20
@@ -18,6 +20,8 @@ KCM.SimpleKCM {
     property int cfg_expandedHeight: 240
 
     property string cfg_expandedStyleDefault: "wash"
+    property int cfg_expandedRadiusDefault: 18
+    property bool cfg_expandedShowAppBadgeDefault: true
     property bool cfg_expandedShowAlbumDefault: true
     property bool cfg_expandedShowVolumeDefault: true
     property int cfg_expandedFontSizeDefault: 20
@@ -28,6 +32,8 @@ KCM.SimpleKCM {
     // 补齐另外两页的键，避免 “SimpleKCM does not have a property” 警告。
     // 这些属性只用于接收/回写配置，不在本页显示。
     property string cfg_style: "wash"
+    property int cfg_desktopRadius: 18
+    property bool cfg_showAppBadge: true
     property bool cfg_showAlbum: true
     property bool cfg_showVolume: true
     property bool cfg_panelShowCover: true
@@ -50,6 +56,8 @@ KCM.SimpleKCM {
     property int cfg_desktopWidth: 360
     property int cfg_desktopHeight: 180
     property string cfg_styleDefault: "wash"
+    property int cfg_desktopRadiusDefault: 18
+    property bool cfg_showAppBadgeDefault: true
     property bool cfg_showAlbumDefault: true
     property bool cfg_showVolumeDefault: true
     property bool cfg_panelShowCoverDefault: true
@@ -90,8 +98,26 @@ KCM.SimpleKCM {
                 onActivated: page.cfg_expandedStyle = (currentIndex === 1) ? "split" : "wash"
             }
 
+            QQC2.SpinBox {
+                Kirigami.FormData.label: i18n("Corner radius")
+                from: 0
+                to: 36
+                stepSize: 1
+                editable: false
+                value: page.cfg_expandedRadius
+                textFromValue: function (value) { return value + " px"; }
+                onValueModified: page.cfg_expandedRadius = value
+            }
+
             QQC2.CheckBox {
                 Kirigami.FormData.label: i18n("Display")
+                text: i18n("App name badge")
+                checked: page.cfg_expandedShowAppBadge
+                onToggled: page.cfg_expandedShowAppBadge = checked
+            }
+
+            QQC2.CheckBox {
+                Kirigami.FormData.label: ""
                 text: i18n("Album")
                 checked: page.cfg_expandedShowAlbum
                 onToggled: page.cfg_expandedShowAlbum = checked

@@ -22,17 +22,21 @@ Switch designs from the right-click menu, or from the applet's configuration dia
 
 Play/pause, previous, next, volume (click the speaker to mute, drag the bar to set a level), loop (off, playlist, track) and shuffle. The progress bar can be clicked or dragged; while you drag, the position previews locally and commits when you release.
 
-Clicking the cover raises the player's own window. Double-clicking an empty part of the card toggles playback, and scrolling over the card changes volume through Plasma's OSD. The right-click menu has shortcuts for switching designs, opening the player and play/pause.
+Clicking the cover or the app name badge raises the player's own window. Double-clicking an empty part of the card toggles playback. Scrolling over the volume icon or volume bar adjusts volume through Plasma's OSD, while scrolling anywhere else on the card switches between active media sources. The right-click menu has shortcuts for switching designs, opening the player and play/pause.
 
 ## Large card from the panel
 
-In a panel, click the cover, title or an empty part of the strip to open a larger card below the widget. The play and previous/next buttons keep their own actions. Click outside, press Esc, or click the strip again to close it. The large card has its own page in the settings dialog, so it can use a different design from the desktop card. It shows the cover, title, artist, album, progress, transport, loop/shuffle and volume; the player name and playing/paused state sit above the title. With the popup open, Space toggles playback and the arrow keys seek by five seconds.
+In a panel, click the cover, title or an empty part of the strip to open a larger card below the widget. The play and previous/next buttons keep their own actions. Click outside, press Esc, or click the strip again to close it. The large card has its own page in the settings dialog, so it can use a different design, corner radius and badge visibility from the desktop card. It shows the cover, vertical source indicator, optional app name capsule, title, artist, album, progress, transport, loop/shuffle and volume. With the popup open, Space toggles playback and the arrow keys seek by five seconds.
 
 ![The large card in dark and light themes, both designs](screenshots/expanded.png)
 
-## Player following
+## Multi-source switching & player following
 
-The applet follows the player that is actually playing. If nothing is playing it keeps the current track instead of jumping to an empty player. When the last player disappears, the card stays on screen showing "Nothing playing", with the controls greyed out.
+When multiple MPRIS apps are open at once (for example a music player alongside a browser video), a newly playing app will not forcibly hijack the card away from what you were controlling:
+
+- **Vertical source indicator**: Placed right next to the cover and aligned to the cover's height on both the expanded card and the desktop card. When only one player is open, the indicator hides in place without changing the layout width, preventing horizontal jitter when another media channel appears.
+- **Dynamic accent & app icon colours**: The focused source expands into a vertical capsule in the current cover's accent colour; other sources appear as dots tinted with their normalised app icon colour (brighter when playing in the background, dimmer when paused, neutral fallback for monochrome icons).
+- **Click or wheel to switch**: Click any dot along the widened vertical hit strip or scroll the mouse wheel / touchpad anywhere on the card outside the volume control. Focus stays locked on the chosen app—even after you pause it—until you switch manually or that app closes.
 
 In a panel the card becomes a compact strip: cover, title, previous, play/pause and next, with a thin progress line. The strip adapts to the space it gets: on a narrower panel it drops the previous/next buttons, then the title, and finally shows only the cover; on a shorter panel it scales down. Everything stays clipped inside the applet, so it cannot overlap the widgets next to it.
 
@@ -45,7 +49,7 @@ In a panel the card becomes a compact strip: cover, title, previous, play/pause 
 ## Install
 
 ```bash
-git clone https://github.com/YOUR_NAME/plasma-music-player.git
+git clone https://github.com/ADP-P-P/plasma-music-player.git
 cd plasma-music-player
 ./install.sh
 ```
@@ -98,19 +102,23 @@ With *Auto layout* on, the strip keeps following the panel height. Turn it off t
 | Option | Values | Default |
 |---|---|---|
 | Design | cover wash / cover split | cover wash |
+| Corner radius | 0–36 px | 18 px |
+| Show app name badge | on / off | on |
 | Show album | on / off | on |
 | Show volume | on / off | on |
 | Title font size | 16–22 px | 20 px |
 | Card width | 360–520 px | 420 px |
 | Card height | 220–340 px | 240 px |
 
-These settings only affect the card opened from the panel. The panel strip and the desktop card keep their own settings. The large card defaults to 420 × 240 with a 20 px title.
+These settings only affect the card opened from the panel. The panel strip and the desktop card keep their own settings. The large card defaults to 420 × 240 with a 20 px title and 18 px corner radius.
 
 ### Desktop
 
 | Option | Values | Default |
 |---|---|---|
 | Design | cover wash / cover split | cover wash |
+| Corner radius | 0–36 px | 18 px |
+| Show app name badge | on / off | on |
 | Show album | on / off | on |
 | Show volume | on / off | on |
 | Title font size | 12–20 px | 16 px |
@@ -170,7 +178,8 @@ package/org.meteorimpact.musiccard/   the installable applet
   contents/ui/WashCard.qml            cover wash design
   contents/ui/SplitCard.qml           cover split design
   contents/ui/ExpandedCard.qml        large card loaded in the panel popup
-  contents/ui/PlayerKicker.qml        player name and playing/paused line
+  contents/ui/SourceIndicator.qml     vertical multi-source indicator with app icon colour sampling
+  contents/ui/PlayerKicker.qml        compact app name capsule badge
   contents/ui/CompactCard.qml         responsive panel strip
   contents/ui/configPanel.qml         panel settings page
   contents/ui/configExpanded.qml      large-card settings page
@@ -200,11 +209,13 @@ screenshots/                          images used in this README
 - Theme colours come from `Kirigami.Theme`. `PlasmaCore.Theme` no longer exists in Plasma 6.8.
 - MPRIS goes through Plasma's private `org.kde.plasma.private.mpris` module, so the applet is pure QML with no C++ part. `length` and `position` are in microseconds; divide by 1e6 before showing them.
 - The enum values are `Mpris.PlaybackStatus.Playing = 2`, `LoopStatus.None/Playlist/Track = 1/2/3` and `ShuffleStatus.Off/On = 1/2`.
-- KMPRIS only exposes the player at `currentIndex`, so finding the playing one means walking the model and setting `currentIndex` yourself.
+- Row 0 of `Mpris2Model` is `MultiplexerModel` (`isMultiplexer === true`), which automatically jumps whenever another source starts playing. `PlayerBridge` filters out the multiplexer row and binds directly to individual `PlayerContainer` instances so background media never steals focus from the selected player.
+- Unfocused source dots sample XDG theme icon colours through `Kirigami.ImageColors` and normalise lightness/saturation via `ColorUtils.accentFrom()`, caching results per icon name.
+- Under KWin Wayland, Qt 6.8's `WheelHandler` defaults to `PointerDevice.Mouse` only and drops scroll events delivered as `TouchPad` or `Unknown` devices; `MouseArea` with `acceptedButtons: Qt.NoButton` and `onWheel` handles all pointer devices reliably without intercepting clicks.
 - Qt 6 Canvas cannot `drawImage()` a QML `Image` item; the draw is silently empty. Pass the URL string and let Canvas load it, then sample colours in `onImageLoaded`.
 - `Item` has had a `palette` property since Qt 6.6, so the custom palette passed to the cards is called `uiPalette`.
 - MPRIS position updates are coarse, so the bridge advances the position locally on a 250 ms timer and resynchronises on player events. Without that the progress bar jumps.
-- Since Qt 6.9, MultiEffect's colour adjustments are deltas: `saturation` 0 means unchanged and -1 is fully grey. The old `saturation: 1.0` (unchanged under the previous semantics) oversaturates covers on newer Qt, so `MaskedImage` now only rounds and blurs the cover and leaves its colours alone.
+- Since Qt 6.9, MultiEffect's colour adjustments are deltas: `saturation` 0 means unchanged and -1 is fully grey. The old `saturation: 1.0` (unchanged under the previous semantics) oversaturates covers on newer Qt, so `MaskedImage` now only rounds and blurs the cover and leaves its colours alone. `MultiEffect` also defaults `maskThresholdMin` and `maskSpreadAtMin` to `0.0`, which turns every non-zero anti-aliased mask pixel fully opaque and leaves jagged bright fringes on rounded corners; setting `maskThresholdMin: 0.5` and `maskSpreadAtMin: 1.0` (and compositing `WashCard`'s blurred cover with its tint gradient before masking) keeps the corners clean.
 - A panel applet's compact representation only gets a useful size from the `Layout.*` attached properties on its root item. Without them the panel treats the applet as an icon-sized square, which squeezed the strip to 43 px in a 51 px panel and let its controls draw over the neighbouring widget. `CompactCard` now declares `Layout.minimumWidth`, `Layout.preferredWidth` and friends.
 - In a panel, `Plasmoid.expanded = true` makes the shell show `fullRepresentation` in its popup; on the desktop the same property is unused and `fullRepresentation` is the desktop card. `Plasmoid.formFactor !== PlasmaCore.Types.Planar` distinguishes the two cases. The shell handles the popup background, outside clicks and Esc, so the applet only has to size the card and set `expanded`.
 

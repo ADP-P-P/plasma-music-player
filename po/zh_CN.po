@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-music-player 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:41+0800\n"
+"POT-Creation-Date: 2026-12-08 02:14+0800\n"
 "PO-Revision-Date: 2026-11-30 23:35+0800\n"
 "Last-Translator: meteorimpact <meteorimpact@foxmail.com>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -28,126 +28,127 @@ msgstr "展开卡片"
 msgid "Desktop"
 msgstr "桌面"
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:62
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:29
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:29
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:68
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:84
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:33
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:33
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:70
 msgid "Nothing playing"
 msgstr "未在播放"
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:206
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:216
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:242
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:228
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:249
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:282
 msgid "Previous"
 msgstr "上一首"
 
-#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:239
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:234
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:260
+#: package/org.meteorimpact.musiccard/contents/ui/CompactCard.qml:261
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:267
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:300
 msgid "Next"
 msgstr "下一首"
 
-#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:17
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:30
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:71
+#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:22
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:73
 msgid "No player available"
 msgstr "没有可用的播放器"
 
-#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:19
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:30
+#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:24
+#: package/org.meteorimpact.musiccard/contents/ui/SourceIndicator.qml:121
 msgid "Player"
 msgstr "播放器"
 
-#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:21
-msgid "Playing"
-msgstr "正在播放"
-
-#: package/org.meteorimpact.musiccard/contents/ui/PlayerKicker.qml:21
-msgid "Paused"
-msgstr "已暂停"
-
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:32
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:31
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:35
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:35
 msgid "Player idle"
 msgstr "播放器空闲"
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:245
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:233
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:278
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:273
 msgid "Shuffle"
 msgstr "随机播放"
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:254
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:270
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:287
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:310
 msgid "Loop: on"
 msgstr "循环：已开启"
 
-#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:254
-#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:270
+#: package/org.meteorimpact.musiccard/contents/ui/SplitCard.qml:287
+#: package/org.meteorimpact.musiccard/contents/ui/WashCard.qml:310
 msgid "Loop: off"
 msgstr "循环：已关闭"
 
-#: package/org.meteorimpact.musiccard/contents/ui/VolumeControl.qml:25
+#: package/org.meteorimpact.musiccard/contents/ui/VolumeControl.qml:47
 msgid "Mute / unmute"
 msgstr "静音 / 取消静音"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:38
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:38
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:94
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:94
 msgid "Appearance"
 msgstr "外观"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:40
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:40
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:96
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:96
 msgid "Cover wash (A)"
 msgstr "封面晕染（A）"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:40
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:40
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:96
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:96
 msgid "Cover split (C)"
 msgstr "封面切块（C）"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:46
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:46
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:58
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:102
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:102
+msgid "Corner radius"
+msgstr "圆角大小"
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:113
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:113
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:94
 msgid "Display"
 msgstr "显示"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:47
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:47
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:114
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:114
+msgid "App name badge"
+msgstr "应用胶囊"
+
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:121
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:121
 msgid "Album"
 msgstr "专辑名"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:54
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:54
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:128
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:128
 msgid "Volume control"
 msgstr "音量控制"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:61
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:61
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:100
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:135
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:135
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:136
 msgid "Text"
 msgstr "文字"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:66
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:66
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:140
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:140
 msgid "Title font size"
 msgstr "标题字号"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:78
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:78
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:152
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:152
 msgid "Card size"
 msgstr "卡片尺寸"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:83
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:83
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:157
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:157
 msgid "Card width"
 msgstr "卡片宽度"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:94
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:94
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:168
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:168
 msgid "Card height"
 msgstr "卡片高度"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:107
+#: package/org.meteorimpact.musiccard/contents/ui/configDesktop.qml:181
 msgid ""
 "The title font size also adjusts the artist, album and time text. Card size "
 "sets the default size; you can still resize the card by dragging."
@@ -155,82 +156,82 @@ msgstr ""
 "标题字号也会带动歌手名、专辑名和时间文字。卡片尺寸只是默认大小，放好后仍可拖"
 "动调整。"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:107
+#: package/org.meteorimpact.musiccard/contents/ui/configExpanded.qml:181
 msgid ""
 "These settings only affect the large card opened from the panel; the panel "
 "strip and the desktop card keep their own settings."
 msgstr ""
 "这些设置只影响从顶栏展开的大卡片；顶栏紧凑条和桌面卡片仍使用各自的设置。"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:63
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:99
 msgid "Album cover"
 msgstr "专辑封面"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:69
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:105
 msgid "Track title"
 msgstr "歌曲名称"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:75
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:111
 msgid "Previous / next buttons"
 msgstr "上一首 / 下一首"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:81
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:117
 msgid "Progress line"
 msgstr "进度线"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:87
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:123
 msgid "Rounded background"
 msgstr "圆角底色"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:93
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:129
 msgid "Click to open large card"
 msgstr "单击展开大卡片"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:105
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:141
 msgid "Follow panel height"
 msgstr "跟随面板高度"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:111
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:147
 msgid "Font size"
 msgstr "字号"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:124
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:160
 msgid "Layout"
 msgstr "布局"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:129
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:165
 msgid "Widget width"
 msgstr "控件宽度"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:140
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:176
 msgid "Auto layout (follow panel height)"
 msgstr "自动布局（跟随面板高度）"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:146
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:182
 msgid "Cover size"
 msgstr "封面尺寸"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:158
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:194
 msgid "Button size"
 msgstr "按钮尺寸"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:170
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:206
 msgid "Padding"
 msgstr "内边距"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:182
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:218
 msgid "Cover–title gap"
 msgstr "封面与歌名间距"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:194
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:230
 msgid "Title–controls gap"
 msgstr "歌名与控制间距"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:206
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:242
 msgid "Button gap"
 msgstr "按钮间距"
 
-#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:220
+#: package/org.meteorimpact.musiccard/contents/ui/configPanel.qml:256
 msgid ""
 "The strip never overlaps neighbouring widgets: narrow panels hide the title "
 "and previous/next buttons first, and every size is capped by the panel "
@@ -239,22 +240,28 @@ msgstr ""
 "紧凑条不会盖到相邻部件：顶栏变窄时先收起歌名和上一首/下一首，所有尺寸也会按顶"
 "栏高度收紧。"
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:80
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:82
 msgid "Switch to cover wash"
 msgstr "切换为封面晕染"
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:80
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:82
 msgid "Switch to cover split"
 msgstr "切换为封面切块"
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:85
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:87
 msgid "Open player window"
 msgstr "打开播放器窗口"
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:91
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:93
 msgid "Pause"
 msgstr "暂停"
 
-#: package/org.meteorimpact.musiccard/contents/ui/main.qml:91
+#: package/org.meteorimpact.musiccard/contents/ui/main.qml:93
 msgid "Play"
 msgstr "播放"
+
+#~ msgid "Playing"
+#~ msgstr "正在播放"
+
+#~ msgid "Paused"
+#~ msgstr "已暂停"

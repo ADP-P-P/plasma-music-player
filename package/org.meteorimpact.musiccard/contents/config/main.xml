@@ -8,6 +8,9 @@
     <entry name="style" type="String">
       <default>wash</default>
     </entry>
+    <entry name="showAppBadge" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="showAlbum" type="Bool">
       <default>true</default>
     </entry>
@@ -65,7 +68,10 @@
     <entry name="panelButtonGap" type="Int">
       <default>7</default>
     </entry>
-    <!-- 桌面卡片：独立的字号与默认尺寸 -->
+    <!-- 桌面卡片：独立的字号、圆角与默认尺寸 -->
+    <entry name="desktopRadius" type="Int">
+      <default>18</default>
+    </entry>
     <entry name="desktopFontSize" type="Int">
       <default>16</default>
     </entry>
@@ -75,9 +81,15 @@
     <entry name="desktopHeight" type="Int">
       <default>180</default>
     </entry>
-    <!-- 顶栏展开的大卡片：独立的 appearance、显示项、字号和尺寸 -->
+    <!-- 顶栏展开的大卡片：独立的 appearance、显示项、圆角、字号和尺寸 -->
     <entry name="expandedStyle" type="String">
       <default>wash</default>
+    </entry>
+    <entry name="expandedRadius" type="Int">
+      <default>18</default>
+    </entry>
+    <entry name="expandedShowAppBadge" type="Bool">
+      <default>true</default>
     </entry>
     <entry name="expandedShowAlbum" type="Bool">
       <default>true</default>

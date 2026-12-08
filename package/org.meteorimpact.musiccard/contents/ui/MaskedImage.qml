@@ -37,6 +37,7 @@ Item {
         anchors.fill: parent
         visible: false
         layer.enabled: true
+        layer.samples: 4
 
         Rectangle {
             x: 0
@@ -44,6 +45,7 @@ Item {
             width: root.maskMode === "left" ? Math.ceil(mask.width / 2) + root.radius : mask.width
             height: mask.height
             radius: root.radius
+            antialiasing: true
             color: "white"
         }
         Rectangle {
@@ -65,6 +67,8 @@ Item {
         blurMax: 48
         maskEnabled: root.radius > 0
         maskSource: mask
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1.0
         autoPaddingEnabled: false
     }
 }

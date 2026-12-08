@@ -22,17 +22,21 @@
 
 播放/暂停、上一首、下一首、音量（点喇叭静音，拖滑杆调大小）、循环（关、列表、单曲）、随机。进度条可以点也可以拖，拖动时只在本地预览位置，松手才真正 seek。
 
-单击封面会唤起播放器自己的窗口，双击卡片空白处切换播放，在卡片上滚动滚轮调音量并显示 Plasma 的 OSD。右键菜单里能切换外观、打开播放器、播放或暂停。
+单击封面或顶部的「应用胶囊」会唤起对应播放器窗口，双击卡片空白处切换播放/暂停；在右下角音量图标及音量滑杆上滚动滚轮调整当前音源音量（带 Plasma OSD），在卡片其余任意区域滚动滚轮则切换聚焦的媒体应用。右键菜单里能切换外观、打开播放器、播放或暂停。
 
 ## 顶栏展开大卡片
 
-放进面板后，单击紧凑条的封面、歌名或空白处，会在控件下方展开一张大卡片；播放和上一首/下一首仍然只执行各自按钮的动作。点击外部、按 Esc，或者再点一次紧凑条都能收起。大卡片在设置里单独占一页，可以和桌面卡片使用不同外观。卡片显示封面、标题、歌手、专辑、进度、播放控制、循环/随机和音量，标题上方显示播放器名和播放/暂停状态；弹窗打开时，空格播放/暂停，方向键前后 5 秒。
+放进面板后，单击紧凑条的封面、歌名或空白处，会在控件下方展开一张大卡片；播放和上一首/下一首仍然只执行各自按钮的动作。点击外部、按 Esc，或者再点一次紧凑条都能收起。大卡片在设置里单独占一页，可以和桌面卡片分别设置外观、圆角大小与应用胶囊开关。卡片显示封面、竖向多音源指示器、可选应用胶囊、标题、歌手、专辑、进度、播放控制、循环/随机和音量；弹窗打开时，空格播放/暂停，方向键前后 5 秒。
 
 ![大卡片的深色与浅色两套外观](screenshots/expanded.png)
 
-## 跟随播放器
+## 多音源切换与防抢占
 
-部件会跟着正在播放的那个播放器走。没有播放器在播时保留当前曲目，不会跳到另一个空的播放器。最后一个播放器退出后，卡片仍然留在桌面上，显示「未在播放」，控件置灰。
+当多个支持 MPRIS 的软件同时运行（例如音乐播放器与浏览器视频并存）时，后开播的应用不会强行覆盖你正在控制的应用：
+
+- **封面右侧竖向指示器**：紧贴封面右缘、与封面等高居中排布（展开大卡片与桌面小组件同步支持，顶栏紧凑条不额外叠加）。单音源时保留固定槽位并透明隐藏，新增或退出媒体通道时右侧文字与控件不会发生横向抖动。
+- **动态封面色 + 图标品牌色**：当前聚焦音源展开为竖向长胶囊，显示当前专辑封面的动态强调色；其余音源显示为圆点，自动提取对应软件图标主色并按深/浅主题归一化明度与饱和度（后台播放中更亮、已暂停更克制，黑白或缺失图标自动回退中性色）。
+- **放大热区点击 + 全局滚轮切换**：指示器具备加宽点击热区与悬停应用名提示，也可直接在除音量条外的卡片任意位置滚动滚轮切换音源。只要当前应用未退出，即使暂停也不会被后台其他音源抢走焦点。
 
 放进面板会变成紧凑条：封面、歌名、上一首、播放/暂停、下一首，底部一条细进度线。紧凑条会按拿到的空间自适应：顶栏变窄时依次收起上一首/下一首、歌名，最窄只剩封面；顶栏变矮时整体缩小。所有内容都裁在部件范围内，不会盖到相邻部件上。
 
@@ -45,7 +49,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/YOUR_NAME/plasma-music-player.git
+git clone https://github.com/ADP-P-P/plasma-music-player.git
 cd plasma-music-player
 ./install.sh
 ```
@@ -98,19 +102,23 @@ kpackagetool6 --type Plasma/Applet --remove org.meteorimpact.musiccard
 | 项 | 取值 | 默认 |
 |---|---|---|
 | 外观 | 封面晕染 / 封面切块 | 封面晕染 |
+| 圆角大小 | 0–36 px | 18 px |
+| 显示应用胶囊 | 开 / 关 | 开 |
 | 显示专辑名 | 开 / 关 | 开 |
 | 显示音量控制 | 开 / 关 | 开 |
 | 标题字号 | 16–22 px | 20 px |
 | 卡片宽度 | 360–520 px | 420 px |
 | 卡片高度 | 220–340 px | 240 px |
 
-这些设置只影响从顶栏展开的大卡片；顶栏紧凑条和桌面卡片仍使用各自的设置。大卡片默认 420 × 240、标题 20 px。
+这些设置只影响从顶栏展开的大卡片；顶栏紧凑条和桌面卡片仍使用各自的设置。大卡片默认 420 × 240、标题 20 px、圆角 18 px。
 
 ### 桌面
 
 | 项 | 取值 | 默认 |
 |---|---|---|
 | 外观 | 封面晕染 / 封面切块 | 封面晕染 |
+| 圆角大小 | 0–36 px | 18 px |
+| 显示应用胶囊 | 开 / 关 | 开 |
 | 显示专辑名 | 开 / 关 | 开 |
 | 显示音量控制 | 开 / 关 | 开 |
 | 标题字号 | 12–20 px | 16 px |
@@ -168,7 +176,8 @@ package/org.meteorimpact.musiccard/   部件本体，可直接安装
   contents/ui/WashCard.qml            封面晕染外观
   contents/ui/SplitCard.qml           封面切块外观
   contents/ui/ExpandedCard.qml        顶栏弹出层里的大卡片
-  contents/ui/PlayerKicker.qml        播放器名与播放/暂停状态行
+  contents/ui/SourceIndicator.qml     封面右侧竖向多音源指示器与图标取色
+  contents/ui/PlayerKicker.qml        顶部紧凑应用胶囊标签
   contents/ui/CompactCard.qml         自适应面板紧凑条
   contents/ui/configPanel.qml         顶栏设置页
   contents/ui/configExpanded.qml      展开卡片设置页
@@ -198,11 +207,13 @@ screenshots/                          本文用到的截图
 - 主题色用 `Kirigami.Theme`，Plasma 6.8 里 `PlasmaCore.Theme` 已经没有了。
 - MPRIS 走 Plasma 自带的 `org.kde.plasma.private.mpris`，整个部件是纯 QML，没有 C++。`length` 和 `position` 的单位是微秒，显示前除 1e6。
 - 枚举值：`Mpris.PlaybackStatus.Playing = 2`，`LoopStatus.None/Playlist/Track = 1/2/3`，`ShuffleStatus.Off/On = 1/2`。
-- KMPRIS 只暴露 `currentIndex` 指向的那个播放器，要找正在播放的，得自己遍历 model 再改 `currentIndex`。
+- `Mpris2Model` 的第 0 行是 `MultiplexerModel`（`isMultiplexer === true`），每当有新音源开播就会自动改写聚合目标；`PlayerBridge` 过滤掉该行并直接绑定各音源独立的 `PlayerContainer`，从根源上避免后台新媒体强行抢占当前焦点。
+- 未聚焦音源圆点通过 `Kirigami.ImageColors` 直接按系统图标名提取主色，再经 `ColorUtils.accentFrom()` 归一化明度与饱和度并按图标名缓存。
+- KWin Wayland 下 Qt 6.8 的 `WheelHandler` 默认只接收 `PointerDevice.Mouse`，会丢弃上报为 `TouchPad` 或 `Unknown` 的指针轴滚动事件；改用 `MouseArea`（`acceptedButtons: Qt.NoButton` + `onWheel`）能在不影响左键点击的前提下兼容所有指针设备。
 - Qt 6 的 Canvas 不能 `drawImage()` 一个 QML `Image` 项，画进去是空的。要传 URL 字符串让 Canvas 自己异步加载，在 `onImageLoaded` 里取色。
 - Qt 6.6 起 `Item` 自带 `palette` 属性，所以传给外观的自定义色板叫 `uiPalette`。
 - MPRIS 的 position 更新很粗，桥接层用 250ms 定时器本地推进位置，再在播放器事件里重新同步，否则进度条会一跳一跳。
-- Qt 6.9 起 MultiEffect 的颜色调整是增量语义：`saturation` 0 表示不变，-1 是全灰。旧写法 `saturation: 1.0`（旧语义下等于不变）在新 Qt 上会把封面拉成过饱和、和原图对不上，所以 `MaskedImage` 现在只负责圆角和模糊，不动颜色。
+- Qt 6.9 起 MultiEffect 的颜色调整是增量语义：`saturation` 0 表示不变，-1 是全灰。旧写法 `saturation: 1.0`（旧语义下等于不变）在新 Qt 上会把封面拉成过饱和、和原图对不上，所以 `MaskedImage` 现在只负责圆角和模糊，不动颜色。此外 `MultiEffect` 默认的 `maskThresholdMin: 0` 与 `maskSpreadAtMin: 0` 会把遮罩边缘所有非零半透明像素直接二值化拉满，导致圆角出现锯齿和亮边；显式设为 `maskThresholdMin: 0.5`、`maskSpreadAtMin: 1.0`，并在 `WashCard` 中先把模糊封面与深浅压暗渐变合成为一层再统一做圆角裁切，边角才干净平滑。
 - 面板紧凑表示的尺寸由根节点上的 `Layout.*` 附加属性决定。不声明这组属性时，面板会把它当成图标大小的方块：之前 51px 高的顶栏只给紧凑条 43px 宽，内容就画到相邻部件上了。`CompactCard` 现在声明了 `Layout.minimumWidth`、`Layout.preferredWidth` 等尺寸提示。
 - 面板里把 `Plasmoid.expanded` 设成 `true`，shell 就会在弹窗里显示 `fullRepresentation`；桌面上这个属性不用，`fullRepresentation` 本身就是桌面卡片。用 `Plasmoid.formFactor !== PlasmaCore.Types.Planar` 区分两种情况。弹窗底板、点击外部和 Esc 都由 shell 处理，部件只负责卡片尺寸和设置 `expanded`。
 

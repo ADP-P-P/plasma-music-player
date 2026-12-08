@@ -22,6 +22,7 @@ PlasmoidItem {
     })
 
     readonly property string style: Plasmoid.configuration.style === "split" ? "split" : "wash"
+    readonly property bool showAppBadge: Plasmoid.configuration.showAppBadge !== false
     readonly property bool showAlbum: Plasmoid.configuration.showAlbum !== false
     readonly property bool showVolume: Plasmoid.configuration.showVolume !== false
     // 顶栏紧凑条自己的显示开关，和桌面卡片互不影响
@@ -44,16 +45,19 @@ PlasmoidItem {
     readonly property int panelTitleGap: root.clampInt(Plasmoid.configuration.panelTitleGap, 7, 0, 16)
     readonly property int panelButtonGap: root.clampInt(Plasmoid.configuration.panelButtonGap, 7, 0, 12)
 
-    // 桌面卡片独立设置：字号和默认尺寸，和顶栏互不影响
+    // 桌面卡片独立设置：圆角、字号和默认尺寸，和顶栏互不影响
+    readonly property int desktopRadius: root.clampInt(Plasmoid.configuration.desktopRadius, 18, 0, 36)
     readonly property int desktopFontSize: root.clampInt(Plasmoid.configuration.desktopFontSize, 16, 12, 20)
     readonly property int desktopWidth: root.clampInt(Plasmoid.configuration.desktopWidth, 360, 300, 600)
     readonly property int desktopHeight: root.clampInt(Plasmoid.configuration.desktopHeight, 180, 150, 360)
 
-    // 顶栏点击展开的大卡片：外观、显示项、字号和尺寸都是独立设置。
+    // 顶栏点击展开的大卡片：外观、圆角、显示项、字号和尺寸都是独立设置。
     // inPanel 用 formFactor 判断：面板里是 Horizontal/Vertical，桌面是 Planar。
     readonly property bool inPanel: Plasmoid.formFactor !== PlasmaCore.Types.Planar
     readonly property bool panelClickOpens: Plasmoid.configuration.panelClickOpens !== false
     readonly property string expandedStyle: Plasmoid.configuration.expandedStyle === "split" ? "split" : "wash"
+    readonly property int expandedRadius: root.clampInt(Plasmoid.configuration.expandedRadius, 18, 0, 36)
+    readonly property bool expandedShowAppBadge: Plasmoid.configuration.expandedShowAppBadge !== false
     readonly property bool expandedShowAlbum: Plasmoid.configuration.expandedShowAlbum !== false
     readonly property bool expandedShowVolume: Plasmoid.configuration.expandedShowVolume !== false
     readonly property int expandedFontSize: root.clampInt(Plasmoid.configuration.expandedFontSize, 20, 16, 22)
@@ -172,6 +176,8 @@ PlasmoidItem {
                 bridge: playerBridge
                 uiPalette: root.uiPalette
                 style: root.expandedStyle
+                cardRadius: root.expandedRadius
+                showAppBadge: root.expandedShowAppBadge
                 showAlbum: root.expandedShowAlbum
                 showVolume: root.expandedShowVolume
                 baseFontSize: root.expandedFontSize
@@ -182,6 +188,8 @@ PlasmoidItem {
             WashCard {
                 bridge: playerBridge
                 uiPalette: root.uiPalette
+                cardRadius: root.desktopRadius
+                showAppBadge: root.showAppBadge
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
                 baseFontSize: root.desktopFontSize
@@ -192,21 +200,15 @@ PlasmoidItem {
             SplitCard {
                 bridge: playerBridge
                 uiPalette: root.uiPalette
+                cardRadius: root.desktopRadius
+                showAppBadge: root.showAppBadge
                 showAlbum: root.showAlbum
                 showVolume: root.showVolume
                 baseFontSize: root.desktopFontSize
             }
         }
 
-        // 滚轮调音量（跨播放器统一走 KMPRIS，会带 Plasma 音量 OSD）
-        WheelHandler {
-            onWheel: (event) => {
-                if (event.angleDelta.y !== 0) {
-                    playerBridge.changeVolume(event.angleDelta.y > 0 ? 0.05 : -0.05);
-                }
-            }
-        }
-        // 双击卡片空白处播放/暂停
+        // 双击卡片空白处播放/暂停（滚轮已由卡片切换聚焦应用、音量区单独调整音量）
         TapHandler {
             acceptedButtons: Qt.LeftButton
             onDoubleTapped: playerBridge.playPause()
